@@ -1,0 +1,44 @@
+{
+  "name": "The queen is late",
+  "cards": 30,
+  "setup": [
+    {
+      "at": 10,
+      "card": "QH"
+    }
+  ],
+  "look": {
+    "table": "#2f3e2e",
+    "back": "#7b2d26",
+    "symbol": "👑"
+  },
+  "intro": "Before you came, I wrote down one card. It says: the queen of hearts.",
+  "steps": [
+    {
+      "do": "number",
+      "name": "n",
+      "from": 10,
+      "to": 19,
+      "say": "The queen is always late. How many minutes this time? Think of a number from 10 to 19."
+    },
+    {
+      "do": "count",
+      "cards": "n",
+      "to": "minutes",
+      "say": "Count that many cards onto the table, one for every minute. I won't look."
+    },
+    {
+      "do": "count",
+      "pile": "minutes",
+      "cards": "digits of n",
+      "to": "last",
+      "say": "Add the two digits of your number together. Count that many back."
+    }
+  ],
+  "reveal": {
+    "pile": "last",
+    "at": "top",
+    "card": "QH",
+    "say": "Turn over the last one you counted. Late, but she's here."
+  }
+}

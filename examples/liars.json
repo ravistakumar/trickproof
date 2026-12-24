@@ -1,0 +1,42 @@
+{
+  "name": "The three liars",
+  "cards": 21,
+  "look": {
+    "table": "#2b1d3a",
+    "back": "#d1495b",
+    "symbol": "🤥"
+  },
+  "intro": "Three liars sit at this table. Together they can't keep a secret.",
+  "steps": [
+    {
+      "do": "remember",
+      "at": "any",
+      "say": "Pick a card with your eyes. Don't touch it, don't tell me."
+    },
+    {
+      "do": "repeat",
+      "times": 3,
+      "steps": [
+        {
+          "do": "deal",
+          "into": 3,
+          "show": true,
+          "say": "Each liar gets seven cards. Watch for yours."
+        },
+        {
+          "do": "stack",
+          "piles": [
+            "other",
+            "theirs",
+            "other"
+          ],
+          "say": "Who has it? Only point. They hate being pointed at."
+        }
+      ]
+    }
+  ],
+  "reveal": {
+    "at": 11,
+    "say": "Liars always sit on the truth. Is this your card?"
+  }
+}

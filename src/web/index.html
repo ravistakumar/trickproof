@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>trickproof: ask any AI for a card trick that always works</title>
+<meta name="description" content="Ask any AI for a card trick. trickproof plays it through every choice your friend could make and proves that it works. Free, no account.">
+<meta property="og:title" content="A card trick for you">
+<meta property="og:description" content="Remember a card. Don't tell anyone.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2323433d'/%3E%3Crect x='6' y='7' width='13' height='19' rx='2.500' fill='%23c8553d' transform='rotate(-12 12 16)'/%3E%3Crect x='13' y='6' width='13' height='19' rx='2.500' fill='%23fffdf6' transform='rotate(8 19 16)'/%3E%3Cpath d='M19.500 11c2.200 3 4 4.200 4 6.200a2 2 0 0 1-3.500 1.300l.8 2.500h-2.600l.8-2.500a2 2 0 0 1-3.500-1.300c0-2 1.800-3.200 4-6.200z' fill='%23211c1a' transform='rotate(8 19 16)'/%3E%3C/svg%3E">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<main id="stage">
+  <div id="talk"><p id="title"></p><p id="line" aria-live="polite"></p><p id="hint" aria-live="polite"></p></div>
+  <div id="table"></div>
+  <div id="buttons"></div>
+  <button id="again" hidden>Watch it again</button>
+  <nav id="shelf" aria-label="Example tricks"></nav>
+</main>
+<aside id="panel">
+  <header>
+    <h1>trickproof</h1>
+    <p>Ask any AI for a card trick. This page proves it works, whatever your friend does.</p>
+  </header>
+  <section>
+    <h2>1. What kind of trick?</h2>
+    <div class="switch" role="radiogroup" aria-label="Start new or change this trick">
+      <label><input type="radio" name="mode" value="new" checked><span>A new trick</span></label>
+      <label><input type="radio" name="mode" value="change"><span>Change this one</span></label>
+    </div>
+    <textarea id="wish" rows="2" maxlength="600" aria-label="Your idea"></textarea>
+    <button id="copy" class="main">Copy it for my AI</button>
+    <p class="hint">Now paste it into <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>, <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a> or any other chatbot.</p>
+  </section>
+  <section>
+    <h2>2. Bring back the answer</h2>
+    <textarea id="answer" rows="3" spellcheck="false" aria-label="Your AI's answer" placeholder="Paste your AI's whole answer here"></textarea>
+    <div id="trouble" role="alert" hidden>
+      <h3></h3>
+      <button id="fix">Copy a fix request for my AI</button>
+      <ul></ul>
+    </div>
+    <div id="proof" aria-hidden="true"></div>
+    <p id="facts" class="hint"></p>
+  </section>
+  <section id="send">
+    <h2>3. Fool someone</h2>
+    <div class="row"><button id="share" class="main">Copy a link</button><button id="save">Save as a page</button></div>
+    <p class="hint">Whoever opens it gets the trick, not the secret.</p>
+  </section>
+  <details id="secret">
+    <summary>The secret, for real cards</summary>
+    <div id="script"></div>
+    <button id="print">Print it</button>
+  </details>
+</aside>
+<div id="toast" role="status"></div>
+<script type="module">/*SCRIPT*/</script>
+</body>
+</html>

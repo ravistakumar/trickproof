@@ -1,0 +1,48 @@
+{
+  "name": "It knows your number",
+  "cards": 24,
+  "look": {
+    "table": "#3a1622",
+    "back": "#3d5a80",
+    "symbol": "👁️"
+  },
+  "intro": "I will never ask for your number. Not even at the end.",
+  "steps": [
+    {
+      "do": "number",
+      "name": "n",
+      "from": 1,
+      "to": 10,
+      "say": "Think of a number from 1 to 10. Don't tell me. Don't even smile."
+    },
+    {
+      "do": "remember",
+      "at": "n",
+      "say": "I look away. Peek at the card at your number, and remember it. Keep them all in order."
+    },
+    {
+      "do": "count",
+      "cards": "letters of ABRACADABRA",
+      "to": "heap",
+      "say": "A, B, R, A, C, A, D, A, B, R, A. Old words work best."
+    },
+    {
+      "do": "stack",
+      "piles": [
+        "heap",
+        "deck"
+      ],
+      "say": "Back on top they go."
+    },
+    {
+      "do": "move",
+      "cards": "n",
+      "from": "bottom",
+      "say": "Now move your number of cards from the bottom to the top. I'm still not looking."
+    }
+  ],
+  "reveal": {
+    "at": 12,
+    "say": "You never told me your number. The cards told me your card."
+  }
+}

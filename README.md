@@ -1,0 +1,86 @@
+# trickproof
+
+**Ask any AI for a card trick. Get one that is proven to work, whatever your friend does.**
+
+![The page asks you to remember a card, deals three piles, and turns over the right one](docs/demo.gif)
+
+Chatbots love to invent card tricks, and they can't tell whether a trick works. trickproof can: it plays the trick through every card your friend could pick, every place they could cut and every number they could think of. If the ending is wrong even once, it says when, and where the card really ended up. Paste that back to your AI and it can fix the trick.
+
+What you get:
+
+- **A page that performs the trick by itself.** Send it to someone. It fools them without ever asking which card is theirs.
+- **The secret script** for doing it at a real table, with what to do and what to say. No sleight of hand.
+
+## Make one
+
+1. Open [`trickproof.html`](trickproof.html) here on GitHub, press the download button at the top right of the file, and open the saved file in your browser. It is the whole app, and it works offline.
+2. Say what kind of trick you want and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot.
+3. Paste the answer back. If the trick is proven, it starts, and you are the first one to be fooled.
+
+trickproof itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
+
+![The trickproof page in the middle of a trick](docs/page.png)
+
+## Let your AI agent do all of it
+
+You need [Node.js](https://nodejs.org) 20 or newer and a copy of this repository. There is nothing else to install.
+
+**Apps that support MCP** (Claude Desktop, Cursor and many others): add this to the app's MCP settings, with your own path.
+
+```json
+{
+  "mcpServers": {
+    "trickproof": { "command": "node", "args": ["/path/to/trickproof/bin/trickproof.mjs", "mcp"] }
+  }
+}
+```
+
+Then say "make a card trick about my cat". The page lands in a `trickproof` folder in your home folder.
+
+**Coding agents** (Claude Code, Codex and others that read skills): point the agent at [`skills/trickproof/SKILL.md`](skills/trickproof/SKILL.md).
+
+**Scripts:**
+
+```bash
+node bin/trickproof.mjs make examples/stubborn.json
+```
+
+It exits with 0 when the trick is proven and 1 when it needs changes, and says which. `--json` prints the same as data.
+
+## What a recipe looks like
+
+This is all the AI has to write. Your friend may repeat the middle part a hundred times and it still works:
+
+```json
+{
+  "name": "The stubborn one",
+  "cards": 4,
+  "steps": [
+    { "do": "remember", "at": "bottom", "say": "Peek at the bottom card. That's your goat." },
+    { "do": "move", "cards": 1 },
+    { "do": "turn", "cards": 1 },
+    { "do": "repeat", "times": "any", "steps": [
+      { "do": "cut", "say": "Cut them. Anywhere." },
+      { "do": "turn", "cards": 2, "say": "And I turn the top two over together. Ruin it." }
+    ] },
+    { "do": "turn", "cards": 1 },
+    { "do": "move", "cards": 1 },
+    { "do": "move", "cards": 1 },
+    { "do": "turn", "cards": 1 }
+  ],
+  "reveal": { "at": "odd", "say": "One goat refuses to look the same way as the others. Is it yours?" }
+}
+```
+
+There are twelve things to do with the cards, from cutting and dealing to thinking of a secret number. The full format is in the [guide the AI reads](skills/trickproof/SKILL.md), and there are five tricks to start from in [`examples`](examples).
+
+## Good to know
+
+- "Proven" means every possible way was played and the ending was right each time. It covers the order of the cards. It can't stop someone from miscounting, forgetting their card or pointing at the wrong pile.
+- A cut means lifting some cards off the top and putting the rest on them. A riffle shuffle in the middle of a trick is not something trickproof can prove, so recipes can't ask for one.
+- The methods behind the five examples are old and shared by magicians everywhere. The stories are new.
+- A saved page doesn't show the secret, but anyone who reads its code can find it.
+
+## Licence
+
+[MIT](LICENSE). The tricks you make are yours.

@@ -1,0 +1,50 @@
+{
+  "name": "Last one at the party",
+  "cards": 16,
+  "look": {
+    "table": "#1d3557",
+    "back": "#e76f51",
+    "symbol": "🎈"
+  },
+  "intro": "Sixteen guests. Everyone goes home, except one.",
+  "steps": [
+    {
+      "do": "cut",
+      "say": "Cut the cards as often as you like."
+    },
+    {
+      "do": "remember",
+      "at": "top",
+      "say": "Look at the top card. That guest came with you."
+    },
+    {
+      "do": "count",
+      "cards": "letters of GOODNIGHT",
+      "to": "door",
+      "say": "Nine guests go and stand at the door: G, O, O, D, N, I, G, H, T."
+    },
+    {
+      "do": "stack",
+      "piles": [
+        "door",
+        "deck"
+      ],
+      "say": "But it's raining, so they come back in."
+    },
+    {
+      "do": "move",
+      "cards": 8,
+      "say": "Eight of them want cake first."
+    },
+    {
+      "do": "down_under",
+      "first": "under",
+      "left": 1,
+      "say": "One stays, one goes home. One stays, one goes home."
+    }
+  ],
+  "reveal": {
+    "at": "top",
+    "say": "There is always one guest who won't leave. Yours."
+  }
+}

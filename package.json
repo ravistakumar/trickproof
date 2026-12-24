@@ -1,0 +1,15 @@
+{
+  "name": "trickproof",
+  "version": "0.1.0",
+  "description": "Ask any AI for a card trick, and prove that it works whatever your friend does.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Ravi Subedi",
+  "bin": { "trickproof": "bin/trickproof.mjs" },
+  "engines": { "node": ">=20" },
+  "files": ["bin", "src", "examples", "skills", "trickproof.html"],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/prove.test.mjs test/recipe.test.mjs test/tools.test.mjs"
+  }
+}

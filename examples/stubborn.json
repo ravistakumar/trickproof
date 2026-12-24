@@ -1,0 +1,66 @@
+{
+  "name": "The stubborn one",
+  "cards": 4,
+  "look": {
+    "table": "#12323b",
+    "back": "#e09f3e",
+    "symbol": "🐐"
+  },
+  "intro": "Four cards. One of them is about to become as stubborn as a goat.",
+  "steps": [
+    {
+      "do": "remember",
+      "at": "bottom",
+      "say": "Peek at the bottom card. That's your goat. Remember it."
+    },
+    {
+      "do": "move",
+      "cards": 1,
+      "say": "One card goes to the bottom, so your goat isn't at the edge."
+    },
+    {
+      "do": "turn",
+      "cards": 1,
+      "say": "This one gets turned over. Now they are already in a mess."
+    },
+    {
+      "do": "repeat",
+      "times": "any",
+      "steps": [
+        {
+          "do": "cut",
+          "say": "Cut them. Anywhere."
+        },
+        {
+          "do": "turn",
+          "cards": 2,
+          "say": "And I turn the top two over together. More? Go on, cut again. Ruin it."
+        }
+      ]
+    },
+    {
+      "do": "turn",
+      "cards": 1,
+      "say": "I'll turn one over."
+    },
+    {
+      "do": "move",
+      "cards": 1,
+      "say": "That one goes under."
+    },
+    {
+      "do": "move",
+      "cards": 1,
+      "say": "And another one under."
+    },
+    {
+      "do": "turn",
+      "cards": 1,
+      "say": "One last flip. All the cards should agree now."
+    }
+  ],
+  "reveal": {
+    "at": "odd",
+    "say": "Three of them gave in. One goat refuses to look the same way as the others. Is it yours?"
+  }
+}
