@@ -48,6 +48,11 @@ test("too many possibilities are refused instead of hanging", () => {
   const t = Date.now(), p = trick(52, [R, ...Array(8).fill([{ do: "cut" }, { do: "turn", cards: 7 }]).flat()], { at: 1 });
   assert.match(p.problems[0], /too many different ways/); assert.ok(Date.now() - t < 20000);
 });
+test("ten piles stacked in any order are refused at once", () => {
+  const t = Date.now(), p = trick(10, [R, { do: "deal", into: 10 }, { do: "stack", piles: "any" }], { at: 1 });
+  assert.match(p.problems[0], /Step 3 \(stack\): there are 10 piles[^]*at most 6/); assert.ok(Date.now() - t < 1000);
+  assert.equal(trick(12, [R, { do: "deal", into: 6 }, { do: "stack", piles: "any" }], { at: 1 }).works, false);
+});
 test("the prover and the second player agree on random tricks", () => {
   let seed = 7; const rnd = (n) => { seed = (seed * 48271) % 2147483647; return seed % n; };
   const pick = [() => ({ do: "cut" }), () => ({ do: "move", cards: 1 + rnd(5), from: rnd(2) ? "bottom" : "top" }), () => ({ do: "turn", cards: 1 + rnd(4) }), () => ({ do: "repeat", times: rnd(2) ? "any" : 2, steps: [{ do: "turn", cards: 2 }, { do: "cut" }] }),

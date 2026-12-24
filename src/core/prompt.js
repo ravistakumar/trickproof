@@ -16,7 +16,7 @@ What you do (a step that uses "n" is done by the friend while you look away):
 - "lift": {"cards": 10, "to": "heap"} takes them off together. Their order stays.
 - "move": {"cards": 3} moves cards from the top to the bottom. With "from": "bottom" it goes the other way.
 - "turn": {"cards": 2} turns the top cards over as one block, so their order reverses and they face the other way. "all" turns the whole pile.
-- "stack": {"piles": ["other", "theirs", "other"]} puts piles together, listed from top to bottom, and calls the result "deck" (or "to"). "theirs" is the pile with the friend's card: they tell you which. "other" is each remaining pile, from left to right. You can also list names, such as ["heap", "deck"], or write "any" to let the friend choose the order.
+- "stack": {"piles": ["other", "theirs", "other"]} puts piles together, listed from top to bottom, and calls the result "deck" (or "to"). "theirs" is the pile with the friend's card: they tell you which. "other" is each remaining pile, from left to right. You can also list names, such as ["heap", "deck"], or write "any" to let the friend choose the order (at most 6 piles).
 - "down_under": {"first": "under", "left": 1} deals one card under the pile and the next one on the table, over and over, until "left" cards remain. The dealt cards go to a pile called "out".
 - "repeat": {"times": "any", "steps": [...]} does the steps inside as often as the friend likes, or a fixed number of times.
 Every step works on the pile "deck" unless it has "pile": "another name".

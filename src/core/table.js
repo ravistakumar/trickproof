@@ -55,7 +55,10 @@ export function choices(s, step, has) {
   if (step.do === "remember" && step.at === "any") return pileOf(s, step.pile).map((_, i) => i);
   if (step.do === "cut") return pileOf(s, step.pile).map((_, i) => i);
   if (step.do === "point") return step.piles.map((p) => (pileOf(s, p), p));
-  if (step.do === "stack" && step.piles === "any") return orders(laid(s));
+  if (step.do === "stack" && step.piles === "any") {
+    if (laid(s).length > 6) throw new TrickError(`there are ${laid(s).length} piles, which can be stacked in too many different orders to play them all. Use at most 6 piles`);
+    return orders(laid(s));
+  }
   if (step.do === "stack" && step.piles.includes("theirs")) {
     const named = step.piles.filter((p) => !["theirs", "other"].includes(p)), free = laid(s).filter((p) => !named.includes(p));
     if (free.length !== step.piles.length - named.length) throw new TrickError(`it gathers ${step.piles.length} piles, but ${laid(s).length} are on the table (${laid(s).join(", ")})`);
