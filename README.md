@@ -2,6 +2,8 @@
 
 **Ask any AI for a card trick. Get one that is proven to work, whatever your friend does.**
 
+**[Open trickproof](https://ravistakumar.github.io/trickproof/)** on your phone or computer. Nothing to install, no account.
+
 ![The page asks you to remember a card, deals three piles, and turns over the right one](docs/demo.gif)
 
 Chatbots love to invent card tricks, and they can't tell whether a trick works. trickproof can: it plays the trick through every card your friend could pick, every place they could cut and every number they could think of. If the ending is wrong even once, it says when, and where the card really ended up. Paste that back to your AI and it can fix the trick.
@@ -13,11 +15,11 @@ What you get:
 
 ## Make one
 
-1. Open [`trickproof.html`](trickproof.html) here on GitHub, press the download button at the top right of the file, and open the saved file in your browser. It is the whole app, and it works offline.
+1. [Open trickproof](https://ravistakumar.github.io/trickproof/).
 2. Say what kind of trick you want and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot.
 3. Paste the answer back. If the trick is proven, it starts, and you are the first one to be fooled.
 
-trickproof itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
+The whole app is one file, so you can also keep it: open [`trickproof.html`](trickproof.html) here on GitHub, press the download button, and open the saved file on your computer. It works offline. trickproof itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
 
 ![The trickproof page in the middle of a trick](docs/page.png)
 
