@@ -22,9 +22,9 @@ body { font: 16px/1.45 "Avenir Next", "Segoe UI", system-ui, sans-serif; color: 
 #table { position: relative; flex: 1; width: 100%; max-width: 980px; min-height: 0; perspective: 1200px; }
 #table.tap .card, #table.tap .label { cursor: pointer; }
 .card { position: absolute; left: calc(var(--cw) / -2); top: calc(var(--cw) * -.71); width: var(--cw); height: calc(var(--cw) * 1.42); transition: transform .45s cubic-bezier(.3, .8, .3, 1), opacity .4s; }
-.body { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .4s; }
+.body { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .4s; } .face, .back { transition: filter .4s; }
 .card.hero, .card.hero .body { transition-duration: .8s; }
-.card.up .body { transform: rotateY(180deg); } .card.dim { opacity: .25; }
+.card.up .body { transform: rotateY(180deg); } .card.dim .face, .card.dim .back { filter: brightness(.42); } /* dark, not see-through: see-through cards show the cards under them */
 .face, .back { position: absolute; inset: 0; border-radius: calc(var(--cw) * .09); backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 1px 2px #0006; }
 .face { background: #fffdf6; border: 1px solid #00000026; transform: rotateY(180deg); color: #1d1a19; } .face.red { color: #c0281c; }
 .back { background: var(--back); border: calc(var(--cw) * .055) solid #fffdf6; outline: 1px solid #00000026; outline-offset: -1px; display: grid; place-items: center; font-size: calc(var(--cw) * .42); background-image: repeating-linear-gradient(45deg, #ffffff24 0 2px, #0000 2px 8px), repeating-linear-gradient(-45deg, #ffffff24 0 2px, #0000 2px 8px); }
@@ -81,11 +81,29 @@ button:hover { border-color: var(--ink); } .main { background: var(--go); border
 @media (prefers-reduced-motion: reduce) { .card, .body, #toast { transition-duration: .01s; } #proof i { animation: none; } }
 @page { margin: 18mm; }
 @media print { body { overflow: visible; height: auto; background: none; } body * { visibility: hidden; } #script, #script * { visibility: visible; } #stage, #toast { display: none; } #panel { position: static; width: auto; overflow: visible; padding: 0; height: 0; } #script { position: absolute; left: 0; top: 0; width: 100%; max-width: 150mm; font-size: 12pt; } .onpaper { display: block; font-size: 20pt; } }
+
+/* the trip to a chatbot and back */
+.ask { font-size: 14.5px; font-weight: 600; margin: 9px 0 8px; } .chats { display: flex; gap: 6px; } .chats a, #paste, #welcome [data-paste] { background: #b3341c; color: #fff; border: 0; border-radius: 8px; font-weight: 800; text-decoration: none; min-height: 50px; } .chats a { flex: 1; display: grid; place-items: center; } .chats a:hover, #paste:hover, #welcome [data-paste]:hover { filter: brightness(1.1); background: #b3341c; } #paste { width: 100%; margin: 0 0 8px; }
+#panel .plain { width: auto; border: 0; background: none; padding: 6px 0; min-height: 44px; font-size: 14px; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+#welcome { position: fixed; z-index: 4; left: calc(50% + 191px); bottom: 176px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; background: #fffdf5; color: #1d1a22; padding: 10px 10px 10px 18px; border-radius: 8px; box-shadow: 0 8px 30px #0007; } #welcome p { font-size: 15px; line-height: 1.3; margin: 0; } #welcome button { flex: none; white-space: nowrap; padding: 9px 16px; } #welcome #later { background: none; border: 0; color: inherit; width: 44px; min-height: 44px; padding: 0; }
+.away #toast.on { z-index: 6; } .filming #welcome { display: none; } #shelf [data-mine] span { margin: 0; color: inherit; }
+@media (min-width: 821px) { #shelf { justify-content: safe center; overflow-x: auto; scrollbar-width: none; } #shelf button { flex: none; } }
+@media (max-width: 820px) { #welcome { left: 10px; right: 10px; bottom: 10px; transform: none; } #welcome p { flex: 1; } #shelf { justify-content: safe center; overflow-x: auto; scrollbar-width: none; pointer-events: auto; } #shelf button { flex: none; } #shelf [data-mine] span { display: block; } }
+#begin { background: #b3341c !important; color: #fff !important; } #begin span { font-weight: 800; color: inherit; margin: 0; } #begin small { font-size: 13px; line-height: 1.1; font-weight: 800; text-align: left; } @media (min-width: 821px) { #shelf #begin { display: none; } }
+.landed #toast { visibility: hidden; } #shelf [data-mine] small { display: block; width: 100%; padding: 0 4px; font-size: 11px; line-height: 1.2; font-weight: 700; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } #trouble ul { margin-bottom: 10px; }
+.ask { text-wrap: balance; } @media (max-width: 480px) { #welcome p span { display: none; } #welcome { padding-left: 14px; gap: 6px; } #welcome #later { width: 40px; } } .ask.told { font-weight: 800; border-left: 4px solid currentColor; padding-left: 10px; } body:has(#trouble:not([hidden])) #welcome { display: none; }
+@media print { #welcome { display: none !important; } }
+/* on a computer step 2 is always in view, so its button lights up and no bar covers the scene */
+@media (min-width: 821px) { #welcome { display: none; } .away #paste { animation: here 1.6s ease-in-out infinite; } }
+@keyframes here { 50% { box-shadow: 0 0 0 5px #ffffffb0, 0 0 0 8px #b3341c; } }
+@media (max-width: 820px) { #toast { width: max-content; } }
+@media (prefers-reduced-motion: reduce) { .away #paste { animation: none; outline: 3px solid currentColor; outline-offset: 3px; } }
+#what { display: none; } @media (max-width: 820px) { #what { display: block; font-size: 14px; font-weight: 600; margin: 0 0 8px; text-align: center; } .friend #what { display: none; } }
 </style>
 </head>
 <body>
 <main id="stage">
-  <div id="talk"><p id="title"></p><p id="line" aria-live="polite"></p><p id="hint" aria-live="polite"></p></div>
+  <div id="talk"><p id="what">Ask any AI for a card trick that works every time.</p><p id="title"></p><p id="line" aria-live="polite"></p><p id="hint" aria-live="polite"></p></div>
   <div id="table"></div>
   <div id="buttons"></div>
   <button id="again" hidden>Watch it again</button>
@@ -103,12 +121,15 @@ button:hover { border-color: var(--ink); } .main { background: var(--go); border
       <label><input type="radio" name="mode" value="change"><span>Change this one</span></label>
     </div>
     <textarea id="wish" rows="2" maxlength="600" aria-label="Your idea"></textarea>
-    <button id="copy" class="main">Copy it for my AI</button>
-    <p class="hint">Now paste it into <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>, <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a> or any other chatbot.</p>
+    <p class="ask">Tap your AI. We copy your request and open the chat. Paste it there and send it.</p>
+    <div class="chats"><a data-chat href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a data-chat href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><a data-chat href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></div>
+    <button id="copy" class="plain">Use another AI: just copy it</button>
+    <p class="hint">Free, no account. This page keeps your words on this device. Your AI sees them when you paste them there.</p>
   </section>
   <section>
     <h2>2. Bring back the answer</h2>
-    <textarea id="answer" rows="3" spellcheck="false" aria-label="Your AI's answer" placeholder="Paste your AI's whole answer here"></textarea>
+    <button id="paste" data-paste>Paste the answer</button>
+    <textarea id="answer" rows="3" spellcheck="false" aria-label="Your AI's answer" placeholder="or paste it here yourself"></textarea>
     <div id="trouble" role="alert" hidden>
       <h3></h3>
       <button id="fix">Copy a fix request for my AI</button>
@@ -127,7 +148,9 @@ button:hover { border-color: var(--ink); } .main { background: var(--go); border
     <div id="script"></div>
     <button id="print">Print it</button>
   </details>
+    <button id="forget" class="plain" hidden>Forget my tricks on this device</button>
 </aside>
+<div id="welcome" role="status" hidden><p><b>Got your answer?</b> <span>Copy all of it, then:</span></p><button data-paste>Paste the answer</button><button id="later" aria-label="Not now">✕</button></div>
 <div id="toast" role="status"></div>
 <script type="module">// src/core/table.js
 const m2 = await (async () => {
@@ -259,11 +282,25 @@ const ACTIONS = ["remember", "number", "cut", "deal", "count", "lift", "move", "
 const COLOR = (v) => typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v), NAME = /^[a-z]\w{0,19}$/i, MAX = 40;
 const ALIAS = { choose: "remember", pick: "remember", think: "number", downunder: "down_under", gather: "stack", collect: "stack", flip: "turn", take: "lift", point_at: "point" };
 
+// Every whole { ... } in the text, newest first: a copied chat starts with the request, and the example in it is not the answer.
+// Small ones are left out, because an AI may quote a piece of its recipe afterwards. An object that never ends means the answer was cut off.
+function objects(text) {
+  const all = []; let start = -1, depth = 0, quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) { if (c === "\\") i++; else if (c === '"') quoted = false; continue; }
+    if (depth && c === '"') quoted = true;
+    else if (c === "{") { if (depth || /^\{\s*["\u201c\u201d]/.test(text.slice(i, i + 80))) { if (!depth++) start = i; } }
+    else if (c === "}" && depth && !--depth) all.push(text.slice(start, i + 1));
+  }
+  const keys = (t) => { try { return Object.keys(JSON.parse(t)); } catch { return []; } }, most = all.reduce((a, t) => (t.length > a.length ? t : a), ""), like = keys(most);
+  return { whole: all.filter((t) => t.length > most.length * 0.3 || keys(t).filter((k) => like.includes(k)).length > 2).reverse(), cut: depth > 0 && all.length > 0 && text.length - start > 40 };
+}
 function readJson(input) {
   if (input && typeof input === "object") return input;
   const text = String(input ?? "");
   if (text.length > 200000) throw new RecipeError(["That is far too long to be a card trick."]);
-  const tries = [text, ...[...text.matchAll(/```[a-z]*\s*([\s\S]*?)```/gi)].map((m) => m[1]), text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)];
+  const { whole, cut } = objects(text), tries = [text, ...(cut ? [] : [...whole, ...[...text.matchAll(/```[a-z]*\s*([\s\S]*?)```/gi)].map((m) => m[1]).reverse(), text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)])];
   for (const t of tries) for (const fix of [(x) => x, (x) => x.replace(/[\u201c\u201d]/g, '"').replace(/,(\s*[}\]])/g, "$1")]) {
     try { const v = JSON.parse(fix(t.trim())); if (v && typeof v === "object") return v; } catch { /* try the next one */ }
   }
@@ -679,8 +716,83 @@ function place(root, state, { view = "piles", pile = "deck", faces = null, numbe
 
 return { DECK, lay, LABEL, element, place };
 })();
-// src/web/examples.js
+// src/web/trip.js
 const m7 = await (async () => {
+// The trip to a chatbot and back: one tap out, one tap home, and nothing lost on the way.
+// Everything is kept in this browser only. Private windows and blocked storage just forget.
+const $ = (id) => document.getElementById(id);
+const bare = (t) => String(t).replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, "");
+const flat = (t) => String(t).replace(/\s+/g, " ").trim();
+function shelfOf(app) {
+  const name = `${app}:mine`, get = (k, or) => { try { return JSON.parse(localStorage.getItem(k)) ?? or; } catch { return or; } }, set = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch { /* the visitor's browser keeps nothing */ } };
+  const list = () => { const l = get(name, []); return Array.isArray(l) ? l.filter((r) => r && typeof r === "object") : []; };
+  return {
+    list, keep(r) { const s = JSON.stringify(r); set(name, [r, ...list().filter((o) => JSON.stringify(o) !== s)].slice(0, 12)); },
+    clear() { for (const k of ["mine", "wish", "away", "sent"]) set(`${app}:${k}`, null); },
+    get wish() { const w = get(`${app}:wish`, ""); return typeof w === "string" ? w.slice(0, 600) : ""; }, set wish(v) { set(`${app}:wish`, v || null); },
+    // How the last request starts, how long it is and how the example in it ends, so that it is never mistaken for the answer, even after a refresh.
+    set sent(t) { const b = bare(t); set(`${app}:sent`, { start: flat(t).slice(0, 60), size: flat(t).length, end: b.slice(0, b.lastIndexOf("}") + 1).slice(-80) }); },
+    // The request alone, or a copy of a chat in which no recipe comes after the request.
+    isSent(t) {
+      const s = get(`${app}:sent`, null), f = flat(t), b = bare(t); if (!s || typeof s.start !== "string" || typeof s.end !== "string" || !s.start || !f.includes(s.start)) return false; if (f.length < s.size + 40) return true;
+      const at = b.lastIndexOf(s.end); return !!s.end && at >= 0 && at === b.indexOf(s.end) && !b.slice(at + s.end.length).includes('{"');
+    },
+    // A trip is forgotten after an hour, so an old one never greets a new visit.
+    get away() { return Date.now() - Number(get(`${app}:away`, 0)) < 36e5; }, set away(on) { set(`${app}:away`, on ? Date.now() : null); },
+  };
+}
+
+// Copies during the tap itself. A new tab opens at once after it, and by then it would be too late.
+function copyNow(text) {
+  const t = document.createElement("textarea"), was = document.activeElement; t.value = text; t.readOnly = true; t.style.cssText = "position:fixed;top:0;opacity:0;font-size:16px"; document.body.append(t); t.select(); t.setSelectionRange(0, text.length);
+  let ok = false; try { ok = document.execCommand("copy"); } catch { /* tried below */ } t.remove(); was?.focus?.({ preventScroll: true });
+  if (ok) return Promise.resolve(true); return navigator.clipboard ? navigator.clipboard.writeText(text).then(() => true, () => false) : Promise.resolve(false);
+}
+
+function chatTrip({ shelf, request, answer, say }) {
+  let later; const canPaste = !!navigator.clipboard?.readText, bar = $("welcome");
+  const ask = document.querySelector(".ask"), usually = ask.textContent;
+  const wait = (on) => { shelf.away = on; if (!on) { ask.textContent = usually; ask.classList.remove("told"); } document.body.classList.toggle("away", on); bar.hidden = !on; $("paste").hidden = !canPaste; };
+  // While the bar is up on a phone, messages go inside it, so that nothing covers the page.
+  const line = bar.querySelector("p"), usual = line.innerHTML, tell = (message) => { if (bar.hidden || innerWidth > 820) { say(message); return; } line.textContent = message; clearTimeout(later); later = setTimeout(() => { line.innerHTML = usual; }, 6000); };
+  const tidy = () => { $("forget").hidden = !shelf.wish && !shelf.list().length; }; const list = $("trouble").querySelector(":scope > ul"); if (list) $("fix").before(list);
+  const own = (text) => shelf.isSent(text) && (tell("That's only your request. Send it to your AI, then copy what it says."), true);
+  const leave = async (text) => {
+    const ok = await copyNow(text); if (!ok) { say("Your browser didn't allow copying."); return; }
+    wait(true); shelf.sent = text; ask.textContent = "Copied! Paste it into the chat and send it."; ask.classList.add("told");
+    if (!$("trouble").hidden) { $("trouble").hidden = true; ask.scrollIntoView({ block: "center" }); }
+  };
+  document.querySelectorAll("[data-chat]").forEach((a) => a.addEventListener("click", () => leave(request())));
+  $("copy").onclick = () => leave(request());
+  $("wish").value = shelf.wish; $("wish").addEventListener("input", () => { shelf.wish = $("wish").value; tidy(); }); tidy();
+  const byHand = (why) => { say(why); $("answer").scrollIntoView({ block: "center" }); $("answer").focus({ preventScroll: true }); };
+  for (const b of document.querySelectorAll("[data-paste]")) b.onclick = async () => {
+    if (!canPaste) { byHand("Hold your finger in the box, then choose Paste."); return; }
+    let text; try { text = await navigator.clipboard.readText(); } catch { byHand("Paste it into this box."); return; }
+    if (!text.trim()) { tell("Nothing is copied yet. Copy your AI's answer first."); return; }
+    if (own(text)) return;
+    answer(text);
+  };
+  $("later").onclick = () => wait(false);
+  if (shelf.away) wait(true);
+  // When an answer lands, the scene speaks for itself: no message covers it.
+  return { home: (landed) => { wait(false); if (landed) { document.body.classList.add("landed"); setTimeout(() => document.body.classList.remove("landed"), 5000); } }, leave, own };
+}
+
+// True where a tap can open the phone's own share menu.
+const phone = () => !!navigator.share && matchMedia("(pointer: coarse)").matches;
+for (const b of [$("share")]) if (b && phone() && /^Copy (a|the) link$/.test(b.textContent)) b.textContent = "Share";
+
+// The phone's own share menu where there is one, and a copied link everywhere else.
+async function send({ title, url, text, copied, say }) {
+  if (url && phone()) { try { await navigator.share({ title, url }); return; } catch (e) { if (e.name === "AbortError") return; } }
+  say((await copyNow(url || text)) ? copied : "Your browser didn't allow copying.");
+}
+
+return { shelfOf, copyNow, chatTrip, send };
+})();
+// src/web/examples.js
+const m8 = await (async () => {
 const EXAMPLES = {"liars": {"name":"The three liars","cards":21,"look":{"table":"#2b1d3a","back":"#d1495b","symbol":"🤥"},"intro":"Three liars sit at this table. Together they can't keep a secret.","steps":[{"do":"remember","at":"any","say":"Pick a card with your eyes. Don't touch it, don't tell me."},{"do":"repeat","times":3,"steps":[{"do":"deal","into":3,"show":true,"say":"Each liar gets seven cards. Watch for yours."},{"do":"stack","piles":["other","theirs","other"],"say":"Who has it? Only point. They hate being pointed at."}]}],"reveal":{"at":11,"say":"Liars always sit on the truth. Is this your card?"}},
 "stubborn": {"name":"The stubborn one","cards":4,"look":{"table":"#12323b","back":"#e09f3e","symbol":"🐐"},"intro":"Four cards. One of them is about to become as stubborn as a goat.","steps":[{"do":"remember","at":"bottom","say":"Peek at the bottom card. That's your goat. Remember it."},{"do":"move","cards":1,"say":"One card goes to the bottom, so your goat isn't at the edge."},{"do":"turn","cards":1,"say":"This one gets turned over. Now they are already in a mess."},{"do":"repeat","times":"any","steps":[{"do":"cut","say":"Cut them. Anywhere."},{"do":"turn","cards":2,"say":"And I turn the top two over together. More? Go on, cut again. Ruin it."}]},{"do":"turn","cards":1,"say":"I'll turn one over."},{"do":"move","cards":1,"say":"That one goes under."},{"do":"move","cards":1,"say":"And another one under."},{"do":"turn","cards":1,"say":"One last flip. All the cards should agree now."}],"reveal":{"at":"odd","say":"Three of them gave in. One goat refuses to look the same way as the others. Is it yours?"}},
 "name": {"name":"It knows your number","cards":24,"look":{"table":"#3a1622","back":"#3d5a80","symbol":"👁️"},"intro":"I will never ask for your number. Not even at the end.","steps":[{"do":"number","name":"n","from":1,"to":10,"say":"Think of a number from 1 to 10. Don't tell me. Don't even smile."},{"do":"remember","at":"n","say":"I look away. Peek at the card at your number, and remember it. Keep them all in order."},{"do":"count","cards":"letters of ABRACADABRA","to":"heap","say":"A, B, R, A, C, A, D, A, B, R, A. Old words work best."},{"do":"stack","piles":["heap","deck"],"say":"Back on top they go."},{"do":"move","cards":"n","from":"bottom","say":"Now move your number of cards from the bottom to the top. I'm still not looking."}],"reveal":{"at":12,"say":"You never told me your number. The cards told me your card."}},
@@ -696,23 +808,17 @@ const { prove, start, inWords } = m3;
 const { script } = m4;
 const { chatPrompt, changePrompt, fixPrompt } = m5;
 const { lay, place, element, LABEL, DECK } = m6;
-const { EXAMPLES } = m7;
+const { copyNow, send, shelfOf, chatTrip } = m7;
+const { EXAMPLES } = m8;
 
 const source = document.documentElement.outerHTML; // the page as it arrived, for "Save as a page"
 const $ = (id) => document.getElementById(id), table = $("table"), online = location.protocol.startsWith("http");
 let guest = false, current = null, problems = [], failed = null, proof = null, act = 0, redraw = () => {};
 
 function toast(message) { $("toast").textContent = message; $("toast").classList.add("on"); clearTimeout(toast.timer); toast.timer = setTimeout(() => $("toast").classList.remove("on"), 3200); }
-async function copy(value, done) {
-  try { await navigator.clipboard.writeText(value); } catch {
-    const t = document.createElement("textarea"); t.value = value; t.style.position = "fixed"; t.style.opacity = "0";
-    document.body.append(t); t.select(); const ok = document.execCommand("copy"); t.remove();
-    if (!ok) { toast("Your browser didn't allow copying."); return; }
-  }
-  toast(done);
-}
+const copy = async (value, done) => toast((await copyNow(value)) ? done : "Your browser didn't allow copying."), kept = shelfOf("trickproof");
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
-function trouble(title, list, { fixable = true } = {}) {
+function trouble(title, list, { fixable = true } = {}) { const again = /^That isn/.test(title); if (again) list = ["This looks like ordinary chat. Copy your AI's whole answer and paste it here. If it only chatted, send my request again."]; $("fix").textContent = again ? "Copy my request again" : "Copy a fix request for my AI"; $("fix").dataset.again = again ? "1" : "";
   problems = list; $("fix").hidden = !fixable; $("trouble").hidden = !list.length;
   $("trouble").querySelector("h3").textContent = title;
   $("trouble").querySelector("ul").replaceChildren(...(proof?.failed && current && !failed ? list.slice(0, 2) : list).map((p) => el("li", { textContent: p.replaceAll('"deck"', "the pack") })));
@@ -861,7 +967,7 @@ function open(input, { key = null, shared = false } = {}) {
   try { recipe = parseRecipe(input); proof = prove(recipe); } catch (e) {
     if (!(e instanceof RecipeError)) console.error(e);
     failed = shared ? null : input;
-    trouble("This recipe needs a fix first", e instanceof RecipeError ? e.problems : ["trickproof couldn't play this trick. Ask your AI for a simpler one."], { fixable: !shared });
+    trouble(typeof input === "string" && !input.includes("{") ? "That isn't a trick yet" : "Your AI slipped up. Send it this:", e instanceof RecipeError ? e.problems : ["trickproof couldn't play this trick. Ask your AI for a simpler one."], { fixable: !shared });
     return false;
   }
   current = recipe; failed = null; trouble("This trick doesn't work yet", proof.problems); makeLink(recipe); writeSecret(recipe); writeProof(proof);
@@ -877,12 +983,13 @@ const mode = () => document.querySelector("[name=mode]:checked").value;
 const hints = { new: "A trick for my grandpa, who was a train driver", change: "Make it about pirates, and let my friend cut the cards" };
 document.querySelectorAll("[name=mode]").forEach((r) => (r.onchange = () => { $("wish").placeholder = hints[mode()]; }));
 $("wish").placeholder = hints.new;
-$("copy").onclick = () => copy(mode() === "change" && current ? changePrompt($("wish").value, current) : chatPrompt($("wish").value), "Copied. Now paste it into your AI.");
-$("fix").onclick = () => copy(fixPrompt(problems, failed ?? current), "Copied. Paste it into the same chat.");
+const travel = chatTrip({ shelf: kept, say: toast, request: () => mode() === "change" && current ? changePrompt($("wish").value, current) : chatPrompt($("wish").value), answer: async (t) => { $("answer").value = t; await readAnswer(); if (!$("trouble").hidden) $("trouble").scrollIntoView({ block: "center" }); } });
+$("fix").onclick = () => travel.leave($("fix").dataset.again ? chatPrompt($("wish").value) : fixPrompt(problems, failed ?? current));
 let typing;
 function readAnswer() {
   if (!$("answer").value.trim()) { trouble("", []); return; }
-  if (open($("answer").value)) { history.replaceState(null, "", location.pathname + location.search); if (proof.works) toast("Proven. Try it on yourself."); if (proof.works && innerWidth <= 820) scrollTo({ top: 0, behavior: "smooth" }); }
+  if (travel.own($("answer").value)) return;
+  if (open($("answer").value)) { travel.home(!problems.length); if (!problems.length) { kept.keep({ name: String(current?.name ?? current?.recipe?.name ?? document.title), text: $("answer").value }); showMine("mine0"); } history.replaceState(null, "", location.pathname + location.search); if (proof.works) toast("Proven. Try it on yourself."); if (proof.works && innerWidth <= 820) scrollTo({ top: 0, behavior: "smooth" }); }
 }
 $("answer").addEventListener("paste", () => setTimeout(readAnswer));
 $("answer").addEventListener("input", (e) => { clearTimeout(typing); if (e.inputType !== "insertFromPaste") typing = setTimeout(readAnswer, 700); });
@@ -906,7 +1013,7 @@ async function unpack(s) {
 let link = ""; // made when a trick opens, because Safari only allows copying right at the click
 function makeLink(recipe) { link = ""; if (online) pack(recipe).then((z) => { if (recipe === current) link = `${location.origin}${location.pathname}#trick=${z}`; }, () => {}); }
 $("share").hidden = !online; if (!online) $("save").classList.add("main");
-$("share").onclick = () => { if (link) copy(link, "Link copied. It fools whoever opens it."); };
+$("share").onclick = () => { if (link) send({ title: document.title, url: link, copied: "Link copied. It fools whoever opens it.", say: toast }); };
 $("save").onclick = () => {
   if (!current) return;
   const tag = "script", data = `<${tag} type="application/json" id="trick-recipe">${JSON.stringify(current).replace(/</g, "\\u003c")}</${tag}>`;
@@ -922,10 +1029,23 @@ async function fromLink() {
 }
 addEventListener("hashchange", fromLink);
 
+// Your own come first. They are kept in this browser only.
+function showMine(now = "") {
+  $("shelf").querySelectorAll("[data-mine]").forEach((b) => b.remove()); $("forget").hidden = !kept.list().length && !kept.wish;
+  const at = $("shelf").querySelector("button:not(#begin)"); if (now) for (const b of $("shelf").querySelectorAll("button")) b.setAttribute("aria-current", "false");
+  kept.list().filter((o) => typeof o.text === "string" && typeof o.name === "string").forEach((o, i) => {
+    const b = document.createElement("button"); b.dataset.key = b.dataset.mine = `mine${i}`; b.title = o.name; b.setAttribute("aria-label", o.name); b.append(Object.assign(document.createElement("span"), { textContent: "⭐" })); b.append(true ? o.name : Object.assign(document.createElement("small"), { textContent: o.name }));
+    b.setAttribute("aria-current", String(b.dataset.key === now)); b.onclick = () => { if (false) return; history.replaceState(null, "", location.pathname + location.search); $("answer").value = ""; open(o.text, { key: b.dataset.key }); scrollTo({ top: 0 }); }; $("shelf").insertBefore(b, at);
+  });
+}
+$("forget").onclick = () => { kept.clear(); $("wish").value = ""; travel.home(); showMine(); toast("Forgotten. Nothing of yours is kept here now."); };
 for (const [key, r] of Object.entries(EXAMPLES)) {
   const b = el("button", { onclick: () => { history.replaceState(null, "", location.pathname + location.search); $("answer").value = ""; open(r, { key }); if (innerWidth <= 820) scrollTo({ top: 0, behavior: "smooth" }); } }, el("span", { textContent: r.look.symbol }), r.name);
   b.dataset.key = key; $("shelf").append(b);
 }
+// On a phone the first screen starts with a way to make your own.
+{ const b = document.createElement("button"); b.id = "begin"; b.setAttribute("aria-label", "Make your own"); b.append(Object.assign(document.createElement("span"), { textContent: "+" }), "Make your own"); b.onclick = () => { $("wish").scrollIntoView({ block: "center" }); $("wish").focus({ preventScroll: true }); }; $("shelf").prepend(b); }
+showMine();
 const given = $("trick-recipe"); // set when somebody saved this page with a trick inside
 if (!(await fromLink())) {
   const [key, r] = Object.entries(EXAMPLES)[0];

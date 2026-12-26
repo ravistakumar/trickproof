@@ -18,8 +18,8 @@ What you get:
 ## Make one
 
 1. [Open trickproof](https://ravistakumar.github.io/trickproof/).
-2. Say what kind of trick you want and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot. The answer looks like code. That is right: copy all of it.
-3. Paste the answer back. If the trick is proven, it starts, and you are the first one to be fooled.
+2. Say what kind of trick you want and tap **ChatGPT**, **Claude** or **Gemini**. Your request is copied and the chat opens: paste it there and send it. Any other chatbot works too. The answer looks like code. That is right: copy all of it.
+3. Come back and press **Paste the answer**. If the trick is proven, it starts, and you are the first one to be fooled.
 4. Now fool a friend. Press **Save as a page** to send it, or open **The secret, for real cards** and do it yourself.
 
 The whole app is one file, so you can also keep it: open [`trickproof.html`](trickproof.html) here on GitHub, press the download button, and open the saved file on your computer. It works offline. trickproof itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
