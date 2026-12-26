@@ -6,8 +6,10 @@ export const DECK = Object.keys(SUITS).flatMap((s) => RANKS.map((r) => r + s));
 const cards = new Map(); // code >> 1 → element
 const $ = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
 
+// The same cards again stay where they are and only get a clean back, so nothing flies about while somebody types.
 export function lay(root, codes, symbol) {
-  root.replaceChildren(); cards.clear();
+  if (codes.length === cards.size && codes.every((c) => cards.get(c >> 1)?.parentNode === root)) { for (const c of codes) { const b = element(c).querySelector(".back"); b.className = "back"; b.replaceChildren(symbol || ""); } return; }
+  root.replaceChildren(); cards.clear(); root.classList.add("fresh");
   for (const c of codes) {
     const id = c >> 1, code = DECK[id], suit = code.slice(-1), rank = code.slice(0, -1);
     const e = $("div", "card"), body = $("div", "body"), face = $("div", `face ${"HD".includes(suit) ? "red" : ""}`), back = $("div", "back", symbol || "");
@@ -47,6 +49,7 @@ export function place(root, state, { view = "piles", pile = "deck", faces = null
       if (hero === null) labels.push([name, x, y + ch / 2 + 18]);
     });
   }
+  if (root.classList.contains("fresh")) { void root.offsetWidth; root.classList.remove("fresh"); } // new cards start in their place, they do not glide in from the corner
   root.classList.toggle("columns", view === "columns");
   root.querySelectorAll(".label").forEach((e) => e.remove());
   if (labels.length > 1) for (const [name, x, y] of labels) { const e = $("div", "label", LABEL(name)); e.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`; e.dataset.pile = name; root.append(e); }

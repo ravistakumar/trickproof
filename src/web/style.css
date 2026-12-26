@@ -12,7 +12,7 @@ body { font: 16px/1.45 "Avenir Next", "Segoe UI", system-ui, sans-serif; color: 
 #table.tap .card, #table.tap .label { cursor: pointer; }
 .card { position: absolute; left: calc(var(--cw) / -2); top: calc(var(--cw) * -.71); width: var(--cw); height: calc(var(--cw) * 1.42); transition: transform .45s cubic-bezier(.3, .8, .3, 1), opacity .4s; }
 .body { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .4s; } .face, .back { transition: filter .4s; }
-.card.hero, .card.hero .body { transition-duration: .8s; }
+.card.hero, .card.hero .body { transition-duration: .8s; } #table.fresh :is(.card, .body) { transition: none; }
 .card.up .body { transform: rotateY(180deg); } .card.dim .face, .card.dim .back { filter: brightness(.42); } /* dark, not see-through: see-through cards show the cards under them */
 .face, .back { position: absolute; inset: 0; border-radius: calc(var(--cw) * .09); backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 1px 2px #0006; }
 .face { background: #fffdf6; border: 1px solid #00000026; transform: rotateY(180deg); color: #1d1a19; } .face.red { color: #c0281c; }

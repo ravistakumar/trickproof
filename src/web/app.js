@@ -189,8 +189,9 @@ function open(input, { key = null, shared = false, still = false } = {}) {
 
 // Making a trick for a friend. The table shows what they will get, and Done plays it on you first.
 const mineNow = () => { const n = $("shelf").querySelector("[aria-current=true]")?.dataset.mine?.slice(4); return n === undefined ? null : kept.list()[n]?.made ?? null; };
+let hand = { of: "", cards: [] }; // the same cards in the same order for as long as the trick stays the same
 const room = trickRoom({ box: $("bench"), show(recipe, tab, hint) {
-  open(recipe, { still: true }); ask.stop?.(); document.body.classList.remove("hello"); $("done").textContent = tab === "look" ? "Done" : "Next"; $("buttons").replaceChildren(); $("again").hidden = true; const s = dealt(current); lay(table, s.piles.deck, current.look.symbol); speak(hint, tab === "note" ? "" : `“${current.intro}”`);
+  open(recipe, { still: true }); ask.stop?.(); document.body.classList.remove("hello"); $("done").textContent = tab === "look" ? "Done" : "Next"; $("buttons").replaceChildren(); $("again").hidden = true; const of = JSON.stringify([current.cards, current.setup]); if (hand.of !== of) hand = { of, cards: [...dealt(current).piles.deck] }; const s = start(current, [...hand.cards]); lay(table, s.piles.deck, current.look.symbol); speak(hint, tab === "note" ? "" : `“${current.intro}”`);
   if (tab === "note") { const c = s.piles.deck[0]; write(c, current.note, current.by); view(s, { hero: c, note: true }); } else view(s, { view: "fan" });
 } });
 function make(on) { making = on; document.body.classList.toggle("making", on); if (on) $("sendit").hidden = true; }

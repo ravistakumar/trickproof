@@ -24,7 +24,7 @@ body { font: 16px/1.45 "Avenir Next", "Segoe UI", system-ui, sans-serif; color: 
 #table.tap .card, #table.tap .label { cursor: pointer; }
 .card { position: absolute; left: calc(var(--cw) / -2); top: calc(var(--cw) * -.71); width: var(--cw); height: calc(var(--cw) * 1.42); transition: transform .45s cubic-bezier(.3, .8, .3, 1), opacity .4s; }
 .body { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .4s; } .face, .back { transition: filter .4s; }
-.card.hero, .card.hero .body { transition-duration: .8s; }
+.card.hero, .card.hero .body { transition-duration: .8s; } #table.fresh :is(.card, .body) { transition: none; }
 .card.up .body { transform: rotateY(180deg); } .card.dim .face, .card.dim .back { filter: brightness(.42); } /* dark, not see-through: see-through cards show the cards under them */
 .face, .back { position: absolute; inset: 0; border-radius: calc(var(--cw) * .09); backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 1px 2px #0006; }
 .face { background: #fffdf6; border: 1px solid #00000026; transform: rotateY(180deg); color: #1d1a19; } .face.red { color: #c0281c; }
@@ -807,8 +807,10 @@ const DECK = Object.keys(SUITS).flatMap((s) => RANKS.map((r) => r + s));
 const cards = new Map(); // code >> 1 → element
 const $ = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
 
+// The same cards again stay where they are and only get a clean back, so nothing flies about while somebody types.
 function lay(root, codes, symbol) {
-  root.replaceChildren(); cards.clear();
+  if (codes.length === cards.size && codes.every((c) => cards.get(c >> 1)?.parentNode === root)) { for (const c of codes) { const b = element(c).querySelector(".back"); b.className = "back"; b.replaceChildren(symbol || ""); } return; }
+  root.replaceChildren(); cards.clear(); root.classList.add("fresh");
   for (const c of codes) {
     const id = c >> 1, code = DECK[id], suit = code.slice(-1), rank = code.slice(0, -1);
     const e = $("div", "card"), body = $("div", "body"), face = $("div", `face ${"HD".includes(suit) ? "red" : ""}`), back = $("div", "back", symbol || "");
@@ -848,6 +850,7 @@ function place(root, state, { view = "piles", pile = "deck", faces = null, numbe
       if (hero === null) labels.push([name, x, y + ch / 2 + 18]);
     });
   }
+  if (root.classList.contains("fresh")) { void root.offsetWidth; root.classList.remove("fresh"); } // new cards start in their place, they do not glide in from the corner
   root.classList.toggle("columns", view === "columns");
   root.querySelectorAll(".label").forEach((e) => e.remove());
   if (labels.length > 1) for (const [name, x, y] of labels) { const e = $("div", "label", LABEL(name)); e.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`; e.dataset.pile = name; root.append(e); }
@@ -1150,8 +1153,9 @@ function open(input, { key = null, shared = false, still = false } = {}) {
 
 // Making a trick for a friend. The table shows what they will get, and Done plays it on you first.
 const mineNow = () => { const n = $("shelf").querySelector("[aria-current=true]")?.dataset.mine?.slice(4); return n === undefined ? null : kept.list()[n]?.made ?? null; };
+let hand = { of: "", cards: [] }; // the same cards in the same order for as long as the trick stays the same
 const room = trickRoom({ box: $("bench"), show(recipe, tab, hint) {
-  open(recipe, { still: true }); ask.stop?.(); document.body.classList.remove("hello"); $("done").textContent = tab === "look" ? "Done" : "Next"; $("buttons").replaceChildren(); $("again").hidden = true; const s = dealt(current); lay(table, s.piles.deck, current.look.symbol); speak(hint, tab === "note" ? "" : `“${current.intro}”`);
+  open(recipe, { still: true }); ask.stop?.(); document.body.classList.remove("hello"); $("done").textContent = tab === "look" ? "Done" : "Next"; $("buttons").replaceChildren(); $("again").hidden = true; const of = JSON.stringify([current.cards, current.setup]); if (hand.of !== of) hand = { of, cards: [...dealt(current).piles.deck] }; const s = start(current, [...hand.cards]); lay(table, s.piles.deck, current.look.symbol); speak(hint, tab === "note" ? "" : `“${current.intro}”`);
   if (tab === "note") { const c = s.piles.deck[0]; write(c, current.note, current.by); view(s, { hero: c, note: true }); } else view(s, { view: "fan" });
 } });
 function make(on) { making = on; document.body.classList.toggle("making", on); if (on) $("sendit").hidden = true; }
