@@ -1,6 +1,6 @@
 # trickproof
 
-**Ask any AI for a card trick. Get one that is proven to work, whichever card your friend picks.**
+**Send a friend a card trick with their name in it. It always finds their card, and your message is on the back. Or ask any AI for a new trick.**
 
 **[Open trickproof](https://ravistakumar.github.io/trickproof/)** on your phone or computer. Nothing to install, no account.
 
@@ -15,7 +15,13 @@ What you get:
 - **A page that performs the trick by itself.** Send it to someone. It fools them without ever asking which card is theirs.
 - **The secret script** for doing it at a real table, with what to do and what to say. No sleight of hand.
 
-## Make one
+## Fool a friend
+
+Press **Fool a friend** and type their name. Pick a trick: their name finds the card, their secret number does, you read their mind, or one card is as stubborn as they are. Write a message, dress up the cards, and press **Send it**. The page shuffles, your friend picks a card, and the page finds it without ever asking which one it was. Then the card turns over, and your message is on the back. No AI needed. Every one of these tricks is played through every way it can go before it is sent.
+
+You can do the same trick with real cards: open **The secret, for real cards**.
+
+## Ask an AI for a new trick
 
 1. [Open trickproof](https://ravistakumar.github.io/trickproof/).
 2. Say what kind of trick you want and tap **ChatGPT**, **Claude** or **Gemini**. Your request is copied and the chat opens: paste it there and send it. Any other chatbot works too. The answer looks like code. That is right: copy all of it.

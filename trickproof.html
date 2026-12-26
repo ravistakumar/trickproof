@@ -100,23 +100,64 @@ button:hover { border-color: var(--ink); } .main { background: var(--go); border
 @media (max-width: 820px) { #toast { width: max-content; } }
 @media (prefers-reduced-motion: reduce) { .away #paste { animation: none; outline: 3px solid currentColor; outline-offset: 3px; } }
 #what { display: none; } @media (max-width: 820px) { #what { display: block; font-size: 14px; font-weight: 600; margin: 0 0 8px; text-align: center; } .friend #what { display: none; } }
+
+/* a trick for a friend */
+#mine { display: flex; gap: 10px; justify-content: center; margin: 0 0 14px; } #mine button { min-height: 52px; padding: 10px 24px; border-radius: 999px; font-size: 18px; border-color: #fff; } #done, #sendit { background: var(--go); color: #fff; } #done { display: none; } .making #done { display: block; }
+.making #yours, .making #shelf, .making #title, .making #buttons, .making #again, .playing #mine, .friend #mine, #shelf #begin { display: none !important; } #yours2 { width: 100%; margin-top: 14px; min-height: 52px; font-size: 18px; } #buttons:empty { min-height: 0; margin: 0; }
+body:has(#sendit:not([hidden])) #buttons .main { background: #fff; color: var(--ink); border-color: #fff; }
+.or { border-top: 1.5px solid #d9ccb4; padding-top: 18px; } #panel h3 { margin-bottom: 8px; }
+.note { background: #fffdf6 !important; border-color: var(--back); color: #211c1a; display: flex; flex-direction: column; justify-content: center; gap: calc(var(--cw) * .06); text-align: center; padding: calc(var(--cw) * .05); } .note p { font: 700 calc(var(--cw) * var(--long))/1.15 var(--serif); text-wrap: balance; overflow-wrap: anywhere; } .note small { font: italic 600 calc(var(--cw) * .1)/1 var(--serif); color: #8f2a17; }
+#bench { width: min(640px, 100%); background: var(--paper); color: var(--ink); border-radius: 16px; padding: 8px; } #bench button { border: 0; }
+#bench .tabs { display: flex; gap: 4px; } #bench .tabs button { flex: 1; min-width: 0; padding: 4px 2px; min-height: 48px; font-size: 15px; background: none; border-radius: 10px; } #bench .tabs span { margin-right: 6px; } #bench .tabs [aria-selected=true] { background: var(--ink); color: #fff; }
+#bench .tray { height: 132px; padding: 8px 4px 2px; display: flex; flex-direction: column; justify-content: center; gap: 10px; } #bench .row button { flex: 1 1 0; min-width: 0; min-height: 50px; padding: 4px 2px; background: #efe5d0; border-radius: 10px; font-size: 15px; line-height: 1.15; } #bench .row [aria-pressed=true] { background: #fff; box-shadow: inset 0 0 0 3px var(--go); }
+#bench .tricks span { display: block; font-size: 30px; line-height: 1.3; } #bench .tricks .pick { min-height: 92px; } #bench .signs .pick { font-size: 26px; } #bench .cloths .pick { background: var(--cloth) !important; display: grid; place-items: center; } #bench .cloths [aria-pressed=true] { box-shadow: inset 0 0 0 3px #fff, 0 0 0 3px var(--go); } #bench .cloths i { width: 20px; height: 28px; border-radius: 3px; background: var(--card); border: 2px solid #fffdf6; }
+#bench input { font: 600 18px/1.2 inherit; font-family: inherit; color: var(--ink); background: #fff; border: 2px solid #cdbf9f; border-radius: 10px; height: 52px; padding: 0 14px; width: 100%; min-width: 0; flex: none; } #bench input:focus { outline: 0; border-color: var(--go); } #bench .who label { display: flex; align-items: center; gap: 8px; font-weight: 800; flex: 3 1 0; min-width: 0; } #bench .who label + label { flex-grow: 2; } #bench .who input { flex: 1; width: 0; }
+@media (min-width: 821px) { .making #panel { display: none; } .making #stage { left: 0; } }
+@media (max-width: 820px) { #yours2 { display: none; } #mine { margin-bottom: 12px; } .making #stage { padding: 14px 0 0; height: 92svh; min-height: 480px; } .making #talk { padding: 0 12px; } #bench { border-radius: 16px 16px 0 0; } #bench .tabs button { font-size: 14px; line-height: 1.15; } #bench .tabs span { display: block; margin: 0; font-size: 18px; } #bench .ideas button { font-size: 14px; } #bench .signs { gap: 4px; } #bench .signs .pick { font-size: 22px; } #mine button, #buttons button { font-size: 17px; } }
+@media (max-width: 370px) { #bench .tray { height: 122px; } #bench .ideas button, #bench .tricks .pick { font-size: 13px; } #bench .who label { font-size: 14px; gap: 5px; } #bench input { padding: 0 10px; font-size: 16px; } .making #talk { min-height: 84px; } .making #line { font-size: 18px; } #mine button { min-height: 48px; } }
+@media print { #bench, #mine { display: none !important; } }
+#acts { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 12px 0 14px; } #acts #buttons, #acts #mine { margin: 0; } .making #what { display: none; }
+#toast, .landed #toast { left: calc(50% + 191px); bottom: 40px; } .friend #toast, .making #toast { left: 50%; } @media (max-width: 820px) { #toast { left: 50%; top: auto; bottom: calc(16svh + 34px); transform: translate(-50%, 60px); opacity: 0; transition: transform .25s, opacity .25s; } #toast.on { opacity: 1; } #acts { gap: 8px; margin: 10px 0 12px; } } @media (min-width: 821px) { #toast { transform: translate(-50%, 130px); } }
+@media (max-width: 370px) { #mine button, #buttons button { font-size: 15px; padding: 8px 14px; min-height: 48px; } #acts, #mine, #buttons { gap: 6px; } #shelf button { padding: 4px 6px 6px; } #shelf span { font-size: 20px; } #talk { min-height: 100px; } #line { font-size: 20px; } }
+#what { display: none; } .hello:not(.making):not(.friend) #what { display: block; font: 600 32px/1.2 var(--serif); margin: 0 0 12px; } .hello #title, .hello #hint { display: none; } .hello #line { font: 500 17px/1.4 inherit; font-family: inherit; opacity: .85; }
+.hello #buttons .main { background: #fff; color: var(--ink); border-color: #fff; } .hello #yours { background: var(--go); border-color: #fffc; color: #fff; } .friend #title { display: none; }
+.chats a, #paste { background: #fff; color: var(--ink); border: 2px solid var(--ink); } .chats a:hover, #paste:hover { background: #efe5d0; filter: none; }
+#bench .row button { padding: 4px 7px; }
+@media (max-width: 820px) { .hello:not(.making):not(.friend) #what { font-size: 25px; font-weight: 600; margin: 0 0 8px; } .hello #line { font-size: 15.5px; } #shelf { width: 100vw; max-width: none; margin-inline: calc(50% - 50vw); padding-inline: 12px; } #bench .tricks .pick, #bench .ideas button { font-size: 13.5px; } #bench input { font-size: 16px; } }
+@media (max-width: 370px) { .hello:not(.making):not(.friend) #what { font-size: 21px; } #bench .tricks .pick, #bench .ideas button { font-size: 13px; padding: 4px 5px; } }
+#bench textarea { font: 600 16px/1.25 inherit; font-family: inherit; color: var(--ink); background: #fff; border: 2px solid #cdbf9f; border-radius: 10px; height: 58px; min-height: 0; margin: 0; padding: 7px 12px; width: 100%; flex: none; resize: none; } #bench textarea:focus { outline: 0; border-color: var(--go); } .playing #shelf { visibility: hidden; }
+@media (max-width: 370px) { #bench .tricks .pick { font-size: 12.5px; padding: 4px 2px; } }
 </style>
 </head>
 <body>
 <main id="stage">
-  <div id="talk"><p id="what">Ask any AI for a card trick that works every time.</p><p id="title"></p><p id="line" aria-live="polite"></p><p id="hint" aria-live="polite"></p></div>
+  <div id="talk"><p id="what">Fool a friend with a card trick made for them.</p><p id="title"></p><p id="line" aria-live="polite"></p><p id="hint" aria-live="polite"></p></div>
   <div id="table"></div>
-  <div id="buttons"></div>
+  <div id="acts"><div id="buttons"></div><div id="mine"><button id="yours">Fool a friend</button><button id="done">Done</button><button id="sendit" hidden>Send it</button></div></div>
+  <div id="bench" role="group" aria-label="Make a trick for a friend" hidden></div>
   <button id="again" hidden>Watch it again</button>
   <nav id="shelf" aria-label="Example tricks"></nav>
 </main>
 <aside id="panel">
   <header>
     <h1>trickproof</h1>
-    <p>Ask any AI for a card trick. This page proves it works, whatever your friend does.</p>
+    <p>Send a friend a card trick with their name in it. It always works, and your message is on the back of their card.</p>
   </header>
+  <section id="send">
+    <h2>This trick</h2>
+    <div class="row"><button id="share">Copy a link</button><button id="save">Save as a page</button></div>
+    <p class="hint">Whoever opens it gets the trick, not the secret.</p>
+    <div id="proof" aria-hidden="true"></div>
+    <p id="facts" class="hint"></p>
+  </section>
+  <details id="secret">
+    <summary>The secret, for real cards</summary>
+    <div id="script"></div>
+    <button id="print">Print it</button>
+  </details>
   <section>
-    <h2>1. What kind of trick?</h2>
+    <h2 class="or">Or ask any AI for a new trick</h2>
+    <h3>1. What kind of trick?</h3>
     <div class="switch" role="radiogroup" aria-label="Start new or change this trick">
       <label><input type="radio" name="mode" value="new" checked><span>A new trick</span></label>
       <label><input type="radio" name="mode" value="change"><span>Change this one</span></label>
@@ -128,7 +169,7 @@ button:hover { border-color: var(--ink); } .main { background: var(--go); border
     <p class="hint">Free, no account. This page keeps your words on this device. Your AI sees them when you paste them there.</p>
   </section>
   <section>
-    <h2>2. Bring back the answer</h2>
+    <h3>2. Bring back the answer</h3>
     <button id="paste" data-paste>Paste the answer</button>
     <textarea id="answer" rows="3" spellcheck="false" aria-label="Your AI's answer" placeholder="or paste it here yourself"></textarea>
     <div id="trouble" role="alert" hidden>
@@ -136,19 +177,7 @@ button:hover { border-color: var(--ink); } .main { background: var(--go); border
       <button id="fix">Copy a fix request for my AI</button>
       <ul></ul>
     </div>
-    <div id="proof" aria-hidden="true"></div>
-    <p id="facts" class="hint"></p>
   </section>
-  <section id="send">
-    <h2>3. Fool someone</h2>
-    <div class="row"><button id="share" class="main">Copy a link</button><button id="save">Save as a page</button></div>
-    <p class="hint">Whoever opens it gets the trick, not the secret.</p>
-  </section>
-  <details id="secret">
-    <summary>The secret, for real cards</summary>
-    <div id="script"></div>
-    <button id="print">Print it</button>
-  </details>
     <button id="forget" class="plain" hidden>Forget my tricks on this device</button>
 </aside>
 <div id="welcome" role="status" hidden><p><b>Got your answer?</b> <span>Copy all of it, then:</span></p><button data-paste>Paste the answer</button><button id="later" aria-label="Not now">✕</button></div>
@@ -318,7 +347,7 @@ const ACTIONS = ["remember", "number", "cut", "deal", "count", "lift", "move", "
 const COLOR = (v) => typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v), NAME = /^[a-z]\w{0,19}$/i, MAX = 40;
 const ALIAS = { choose: "remember", pick: "remember", think: "number", downunder: "down_under", gather: "stack", collect: "stack", flip: "turn", take: "lift", point_at: "point" };
 
-const FIELDS = ["name", "cards", "look", "intro", "steps", "reveal", "setup"]; // the names on the outside of a recipe
+const FIELDS = ["name", "cards", "look", "intro", "steps", "reveal", "setup", "note", "by"]; // the names on the outside of a recipe
 function readJson(input) {
   if (input && typeof input === "object") return input;
   const text = String(input ?? "");
@@ -409,6 +438,8 @@ function parseRecipe(input) {
   if (problems.length) throw new RecipeError(problems);
   const recipe = { name: text(raw.name, 60) || "A trick with no name", cards, setup, steps, reveal }, intro = text(raw.intro, 240), look = {};
   if (intro) recipe.intro = intro;
+  // Words on the back of the friend's card, and who wrote them.
+  for (const [k, most] of [["note", 90], ["by", 20]]) { const v = text(raw[k], most); if (v) recipe[k] = v; }
   for (const k of ["table", "back"]) if (raw.look?.[k] !== undefined) { if (COLOR(raw.look[k])) look[k] = raw.look[k]; else throw new RecipeError([`"${k}" in "look" should look like "#24463f".`]); }
   const symbol = emoji(raw.look?.symbol); if (symbol) look.symbol = symbol;
   if (Object.keys(look).length) recipe.look = look;
@@ -686,8 +717,88 @@ ${FORMAT} Send the whole recipe.`;
 
 return { GUIDE, EXAMPLE, chatPrompt, changePrompt, fixPrompt };
 })();
-// src/web/table-view.js
+// src/core/yours.js
+const m8 = await (async () => {
+// A trick for one person: their name does the magic, and your words are on the back of their card at the end.
+const { parseRecipe } = m1;
+
+const MOST = { to: 24, by: 20, note: 90 };
+const TABLES = { green: ["#23433d", "#c8553d"], night: ["#1d3557", "#e76f51"], wine: ["#4a1626", "#3d5a80"], plum: ["#38204f", "#e09f3e"], sea: ["#12525e", "#d1495b"], coal: ["#26262b", "#c0392b"] };
+const SIGNS = ["🎈", "❤️", "🌟", "🐐", "🎂", "👁️", "🍀", "🦊"];
+const magic = (s) => String(s).normalize("NFC").toUpperCase().normalize("NFC").replace(/[^\p{L}\p{M}]+/gu, " ").trim(), count = (s) => (s.match(/\p{L}/gu) ?? []).length;
+const spelled = (s) => s.match(/\p{L}\p{M}*/gu).join(", ");
+// The word that gets spelled out: the whole name, or the first word of a long one.
+function word(to, least = 3, most = 12) { const w = magic(to), first = w.split(" ")[0]; for (const x of [w, first]) if (count(x) >= least && count(x) <= most) return x; return ""; }
+
+const TRICKS = {
+  name: { icon: "🔤", name: "Their name", make(to) {
+    // Dealing one under and one down leaves a place that depends only on how many cards there are. So the pack is made to fit the name.
+    const w = word(to) || "ABRACADABRA", n = count(w), named = w !== "ABRACADABRA";
+    return { cards: 16 + Math.floor(n / 2), intro: named ? `${to}, your name is a magic word. I'll show you.` : `${to ? `${to}, there` : "There"} is one word that finds any card. I'll show you.`, steps: [
+      { do: "cut", say: "Cut the cards as often as you like." }, { do: "remember", at: "top", say: "Look at the card on top. It's yours now. Don't tell me." },
+      { do: "count", cards: `letters of ${w}`, to: "word", say: `One card for every letter: ${spelled(w)}.` }, { do: "stack", piles: ["word", "deck"], say: "Back on top. Now your card is lost in there." },
+      { do: "down_under", first: n % 2 ? "under" : "down", left: 1, say: "One stays, one goes away. One stays, one goes away." }],
+    reveal: { at: "top", say: named ? "Only one card came when I called your name. Is it yours?" : "One card stayed for you. Is it yours?" } }; } },
+  number: { icon: "🔢", name: "Their number", make(to) {
+    const w = word(`Happy ${to}`, 10, 22) || word(`Abracadabra ${to}`, 10, 24) || "ABRACADABRA", n = count(w);
+    return { cards: n + 9, intro: `${to ? `${to}, think` : "Think"} of a number. I will never ask what it is. Not even at the end.`, steps: [
+      { do: "number", name: "n", from: 1, to: 10, say: "Think of a number from 1 to 10. Don't even smile." }, { do: "remember", at: "n", say: "I look away. Find the card at your number, and remember it." },
+      { do: "count", cards: `letters of ${w}`, to: "word", say: `One card for every letter: ${spelled(w)}.` }, { do: "stack", piles: ["word", "deck"], say: "Back on top they go." },
+      { do: "move", cards: "n", from: "bottom", say: "Now move your number of cards from the bottom to the top. I'm still not looking." }],
+    reveal: { at: n + 1, say: "You never told me your number. Your card told me. Is this it?" } }; } },
+  mind: { icon: "🧠", name: "Read a mind", make(to) {
+    return { cards: 21, intro: `${to ? `${to}, I` : "I"} can read your mind. It takes about a minute.`, steps: [
+      { do: "remember", at: "any", say: "Pick a card with your eyes. Don't touch it, don't tell me." },
+      { do: "repeat", times: 3, steps: [{ do: "deal", into: 3, show: true, say: "Watch where your card goes." }, { do: "stack", piles: ["other", "theirs", "other"], say: "Which pile is it in? Only point. Your face does the rest." }] }],
+    reveal: { at: 11, say: `You think very loudly${to ? `, ${to}` : ""}. Is this your card?` } }; } },
+  goat: { icon: "🐐", name: "Stubborn one", make(to) {
+    return { cards: 4, intro: `Four cards. One of them is as stubborn as ${to || "a goat"}.`, steps: [
+      { do: "remember", at: "bottom", say: "Peek at the bottom card. That one is yours. Remember it." }, { do: "move", cards: 1, say: "One card goes to the bottom, so yours isn't at the edge." }, { do: "turn", cards: 1, say: "This one gets turned over. Now they are already in a mess." },
+      { do: "repeat", times: "any", steps: [{ do: "cut", say: "Cut them. Anywhere." }, { do: "turn", cards: 2, say: "And I turn the top two over together. More? Go on, ruin it." }] },
+      { do: "turn", cards: 1, say: "I'll turn one over." }, { do: "move", cards: 1, say: "That one goes under." }, { do: "move", cards: 1, say: "And another one under." }, { do: "turn", cards: 1, say: "One last flip. All the cards should agree now." }],
+    reveal: { at: "odd", say: `Three of them gave in. One refuses to look the same way as the others.${to ? ` Typical ${to}.` : ""} Is it yours?` } }; } },
+};
+const neat = (s, most) => String(s ?? "").replace(/\s+/g, " ").trim().slice(0, most);
+function trickOf({ trick = "name", to = "", by = "", note = "", sign = "🎈", table = "green" }) {
+  const who = neat(to, MOST.to), [cloth, back] = TABLES[table] ?? TABLES.green, r = (TRICKS[trick] ?? TRICKS.name).make(who);
+  return parseRecipe({ name: who ? `A trick for ${who}` : "A trick for you", look: { table: cloth, back, symbol: sign }, note: neat(note, MOST.note) || "You are my favorite.", ...(neat(by, MOST.by) ? { by: neat(by, MOST.by) } : {}), ...r });
+}
+
+return { MOST, TABLES, SIGNS, word, TRICKS, trickOf };
+})();
+// src/web/maker.js
 const m7 = await (async () => {
+// "Fool a friend": who it is for, which trick, the words on the back of their card, and the look of the cards.
+const { TRICKS, TABLES, SIGNS, MOST, trickOf } = m8;
+const TABS = { who: ["👤", "Who"], trick: ["🪄", "Trick"], note: ["✍️", "Message"], look: ["🎨", "Cards"] }, HINT = { who: "Who will you fool?", trick: "Pick a trick. They all work, every time.", note: "Their card turns over at the end, and this is on the back.", look: "Dress up the cards." };
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+
+// "show" lays the trick on the table, or the card with the message. Nothing is performed yet.
+function trickRoom({ box, show }) {
+  const blank = () => ({ trick: "name", to: "", by: "", note: "", sign: "🎈", table: "green" }); let d = blank(), tab = "who";
+  const put = () => show(trickOf(d), tab, HINT[tab]), change = (next) => { d = { ...d, ...next }; put(); };
+  const field = (label, key, hold) => { const f = el(key === "note" ? "textarea" : "input", { ...(key === "note" ? { rows: 2 } : { type: "text" }), maxLength: MOST[key], value: d[key], placeholder: hold, autocomplete: "off", enterKeyHint: "done", oninput: () => change({ [key]: f.value }), onkeydown: (e) => { if (e.key === "Enter") f.blur(); } }); f.setAttribute("aria-label", label); return f; };
+  const pick = (on, label, act, ...kids) => { const b = el("button", { className: "pick", title: label, onclick: () => { act(); draw(); } }, ...kids); b.setAttribute("aria-label", label); b.setAttribute("aria-pressed", String(on)); return b; };
+  const rows = {
+    who: () => [el("div", { className: "row who" }, el("label", {}, "For", field("Who is it for?", "to", "Maya")), el("label", {}, "from", field("Who is it from?", "by", "you")))],
+    trick: () => [el("div", { className: "row tricks" }, ...Object.entries(TRICKS).map(([k, t]) => pick(d.trick === k, t.name, () => change({ trick: k }), el("span", { textContent: t.icon }), t.name)))],
+    note: () => [field("Your message", "note", "You are my favorite."), el("div", { className: "row ideas" }, ...["Happy birthday!", "I love you.", "You owe me a coffee."].map((t) => pick(d.note === t, t, () => change({ note: t }), t)))],
+    look: () => [el("div", { className: "row signs" }, ...SIGNS.map((s) => pick(d.sign === s, s, () => change({ sign: s }), s))), el("div", { className: "row cloths" }, ...Object.entries(TABLES).map(([k, [cloth, back]]) => { const b = pick(d.table === k, k, () => change({ table: k }), el("i")); b.style.setProperty("--cloth", cloth); b.style.setProperty("--card", back); return b; }))],
+  };
+  function draw() {
+    const tabs = el("div", { className: "tabs" }); tabs.setAttribute("role", "tablist");
+    for (const [k, [icon, name]] of Object.entries(TABS)) { const b = el("button", { onclick: () => { tab = k; put(); draw(); } }, el("span", { textContent: icon }), name); b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(tab === k)); tabs.append(b); }
+    box.replaceChildren(tabs, el("div", { className: `tray at-${tab}` }, ...rows[tab]()));
+  }
+  // Every step leads on to the next one, so nobody misses the message.
+  const next = () => { const to = { who: "trick", trick: "note", note: "look" }[tab]; if (!to) return false; tab = to; put(); draw(); return true; };
+  return { next, start(old) { d = old ? { ...blank(), ...old } : blank(); tab = "who"; box.hidden = false; put(); draw(); }, done() { box.hidden = true; return { recipe: trickOf(d), made: { ...d }, label: d.to.trim() || TRICKS[d.trick].name }; }, leave() { box.hidden = true; } };
+}
+
+return { trickRoom };
+})();
+// src/web/table-view.js
+const m9 = await (async () => {
 // Draws the cards: every card is one element that glides to its place.
 const { SUITS, RANKS } = m1;
 
@@ -705,11 +816,13 @@ function lay(root, codes, symbol) {
     body.append(face, back); e.append(body); root.append(e); cards.set(id, e);
   }
 }
+// Writes the friend's message on the back of one card, ready to be turned over.
+function write(c, note, by) { const b = element(c).querySelector(".back"); b.classList.add("note"); b.replaceChildren($("p", "", note), ...(by ? [$("small", "", by)] : [])); b.style.setProperty("--long", note.length > 45 ? 0.118 : note.length > 20 ? 0.145 : 0.18); }
 const LABEL = (name) => (/^\d+$/.test(name) ? `Pile ${name}` : { deck: "The cards", out: "Out" }[name] ?? name[0].toUpperCase() + name.slice(1));
 const element = (c) => cards.get(c >> 1);
 
 // state: the piles. view: "piles", "columns" (dealt face up), "spread" (all cards of one pile side by side) or "end".
-function place(root, state, { view = "piles", pile = "deck", faces = null, numbers = false, hero = null, slow = 0 } = {}) {
+function place(root, state, { view = "piles", pile = "deck", faces = null, numbers = false, hero = null, note = false, slow = 0 } = {}) {
   const W = root.clientWidth, H = root.clientHeight, names = Object.keys(state.piles).sort((a, b) => (a === "out") - (b === "out")), labels = [];
   const set = (c, x, y, z, { up = c & 1, scale = 1, dim = false, wait = 0, tilt = 0, n = "" } = {}) => {
     const e = element(c); e.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${tilt}deg) scale(${scale})`; e.style.zIndex = z; e.style.transitionDelay = `${wait}ms`;
@@ -721,6 +834,9 @@ function place(root, state, { view = "piles", pile = "deck", faces = null, numbe
     const p = state.piles[pile], n = p.length, need = Math.max(24, cw * 0.4), most = Math.max(1, Math.min(n, Math.floor((W - cw - 20) / need) + 1, n > 26 ? 13 : 99)), rows = Math.ceil(n / most), per = Math.ceil(n / rows), step = per > 1 ? Math.min(cw * 1.08, (W - cw - 20) / (per - 1)) : 0, down = rows > 1 ? Math.min(ch * 1.08, (H - ch - 20) / (rows - 1)) : 0;
     p.forEach((c, i) => { const r = Math.floor(i / per), k = i % per; set(c, W / 2 + (k - (per - 1) / 2) * step, H / 2 + (r - (rows - 1) / 2) * down, i + 1, { up: faces ?? c & 1, n: numbers ? i + 1 : "" }); });
     for (const name of names) if (name !== pile) state.piles[name].forEach((c, i) => set(c, W / 2, H + ch, i, { up: 0 }));
+  } else if (view === "fan") { // the whole pack in a hand, for the first look
+    const p = state.piles[pile], n = p.length, big = Math.min(2, (W * 0.3) / cw, (H * 0.62) / ch), turn = Math.min(64, n * 9), r = Math.min(W * 0.46, H * 0.95);
+    p.forEach((c, i) => { const a = n > 1 ? (i / (n - 1) - 0.5) * turn : 0, t = (a * Math.PI) / 180; set(c, W / 2 + Math.sin(t) * r, H * 0.52 + (1 - Math.cos(t)) * r - r * 0.06, i + 1, { up: 0, scale: big, tilt: a }); });
   } else if (view === "columns") {
     const most = Math.max(...names.map((k) => state.piles[k].length)), down = Math.min(cw * 0.4, (H - ch - 46) / Math.max(1, most - 1)), top = Math.max(ch / 2 + 6, (H - 30 - ch - down * (most - 1)) / 2 + ch / 2);
     names.forEach((name, k) => { const x = W / 2 + (k - (names.length - 1) / 2) * cw * 1.16; state.piles[name].forEach((c, i) => set(c, x, top + i * down, i + 1, { up: 1, wait: slow * (i * names.length + k) })); labels.push([name, x, top + (state.piles[name].length - 1) * down + ch / 2 + 16]); });
@@ -728,7 +844,7 @@ function place(root, state, { view = "piles", pile = "deck", faces = null, numbe
     const gap = Math.min(cw * 1.5, (W - cw - 16) / Math.max(1, names.length - 1));
     names.forEach((name, k) => {
       const x = hero === null ? W / 2 + (k - (names.length - 1) / 2) * gap : W / 2, y = H * 0.5, p = state.piles[name], n = p.length;
-      p.forEach((c, i) => { const h = n - 1 - i; hero === c ? set(c, W / 2, H * 0.42, 999, { up: 1, scale: 1.7 }) : set(c, x + h * 0.25, (hero === null ? y : H - ch * 0.62) - h * 0.45, h + 1, { dim: hero !== null, wait: slow * h, tilt: ((c >> 1) * 37 % 5 - 2) * 0.5 }); });
+      p.forEach((c, i) => { const h = n - 1 - i; hero === c ? set(c, W / 2, H * (note ? 0.48 : 0.42), 999, note ? { up: 0, scale: Math.min((W * 0.72) / cw, (H * 0.9) / ch, 3) } : { up: 1, scale: 1.7 }) : set(c, x + h * 0.25, (hero === null ? y : H - ch * 0.62) - h * 0.45, h + 1, { dim: hero !== null, wait: slow * h, tilt: ((c >> 1) * 37 % 5 - 2) * 0.5 }); });
       if (hero === null) labels.push([name, x, y + ch / 2 + 18]);
     });
   }
@@ -737,10 +853,10 @@ function place(root, state, { view = "piles", pile = "deck", faces = null, numbe
   if (labels.length > 1) for (const [name, x, y] of labels) { const e = $("div", "label", LABEL(name)); e.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`; e.dataset.pile = name; root.append(e); }
 }
 
-return { DECK, lay, LABEL, element, place };
+return { DECK, lay, write, LABEL, element, place };
 })();
 // src/web/trip.js
-const m8 = await (async () => {
+const m10 = await (async () => {
 // The trip to a chatbot and back: one tap out, one tap home, and nothing lost on the way.
 // Everything is kept in this browser only. Private windows and blocked storage just forget.
 const $ = (id) => document.getElementById(id);
@@ -833,7 +949,7 @@ async function send({ title, url, text, copied, say }) {
 return { shelfOf, copyNow, chatTrip, send };
 })();
 // src/web/examples.js
-const m9 = await (async () => {
+const m11 = await (async () => {
 const EXAMPLES = {"liars": {"name":"The three liars","cards":21,"look":{"table":"#2b1d3a","back":"#d1495b","symbol":"🤥"},"intro":"Three liars sit at this table. Together they can't keep a secret.","steps":[{"do":"remember","at":"any","say":"Pick a card with your eyes. Don't touch it, don't tell me."},{"do":"repeat","times":3,"steps":[{"do":"deal","into":3,"show":true,"say":"Each liar gets seven cards. Watch for yours."},{"do":"stack","piles":["other","theirs","other"],"say":"Who has it? Only point. They hate being pointed at."}]}],"reveal":{"at":11,"say":"Liars always sit on the truth. Is this your card?"}},
 "stubborn": {"name":"The stubborn one","cards":4,"look":{"table":"#12323b","back":"#e09f3e","symbol":"🐐"},"intro":"Four cards. One of them is about to become as stubborn as a goat.","steps":[{"do":"remember","at":"bottom","say":"Peek at the bottom card. That's your goat. Remember it."},{"do":"move","cards":1,"say":"One card goes to the bottom, so your goat isn't at the edge."},{"do":"turn","cards":1,"say":"This one gets turned over. Now they are already in a mess."},{"do":"repeat","times":"any","steps":[{"do":"cut","say":"Cut them. Anywhere."},{"do":"turn","cards":2,"say":"And I turn the top two over together. More? Go on, cut again. Ruin it."}]},{"do":"turn","cards":1,"say":"I'll turn one over."},{"do":"move","cards":1,"say":"That one goes under."},{"do":"move","cards":1,"say":"And another one under."},{"do":"turn","cards":1,"say":"One last flip. All the cards should agree now."}],"reveal":{"at":"odd","say":"Three of them gave in. One goat refuses to look the same way as the others. Is it yours?"}},
 "name": {"name":"It knows your number","cards":24,"look":{"table":"#3a1622","back":"#3d5a80","symbol":"👁️"},"intro":"I will never ask for your number. Not even at the end.","steps":[{"do":"number","name":"n","from":1,"to":10,"say":"Think of a number from 1 to 10. Don't tell me. Don't even smile."},{"do":"remember","at":"n","say":"I look away. Peek at the card at your number, and remember it. Keep them all in order."},{"do":"count","cards":"letters of ABRACADABRA","to":"heap","say":"A, B, R, A, C, A, D, A, B, R, A. Old words work best."},{"do":"stack","piles":["heap","deck"],"say":"Back on top they go."},{"do":"move","cards":"n","from":"bottom","say":"Now move your number of cards from the bottom to the top. I'm still not looking."}],"reveal":{"at":12,"say":"You never told me your number. The cards told me your card."}},
@@ -848,13 +964,14 @@ const { apply, amount, secrets, fromTop, laid, terms, plural } = m3;
 const { prove, start, inWords } = m4;
 const { script } = m5;
 const { chatPrompt, changePrompt, fixPrompt } = m6;
-const { lay, place, element, LABEL, DECK } = m7;
-const { copyNow, send, shelfOf, chatTrip } = m8;
-const { EXAMPLES } = m9;
+const { trickRoom } = m7;
+const { lay, place, element, write, LABEL, DECK } = m9;
+const { copyNow, send, shelfOf, chatTrip } = m10;
+const { EXAMPLES } = m11;
 
 const source = document.documentElement.outerHTML; // the page as it arrived, for "Save as a page"
 const $ = (id) => document.getElementById(id), table = $("table"), online = location.protocol.startsWith("http");
-let guest = false, current = null, problems = [], failed = null, proof = null, act = 0, redraw = () => {};
+let guest = false, current = null, problems = [], failed = null, proof = null, act = 0, redraw = () => {}, making = false, example = false;
 
 function toast(message) { $("toast").textContent = message; $("toast").classList.add("on"); clearTimeout(toast.timer); toast.timer = setTimeout(() => $("toast").classList.remove("on"), 3200); }
 const copy = async (value, done) => toast((await copyNow(value)) ? done : "Your browser didn't allow copying."), kept = shelfOf("trickproof");
@@ -891,12 +1008,15 @@ function ask(id, buttons, { onCard, onPile } = {}) {
 }
 const pileWith = (s, card) => Object.keys(s.piles).find((k) => s.piles[k].some((c) => element(c) === card));
 
-async function show(recipe) {
-  const id = ++act; ask.stop?.();
+function dealt(recipe) {
   const pool = DECK.map((_, i) => i), fixed = recipe.setup.map((x) => DECK.indexOf(x.card)), free = pool.filter((i) => !fixed.includes(i));
   for (let i = free.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [free[i], free[j]] = [free[j], free[i]]; }
-  let s = start(recipe, Array.from({ length: recipe.cards }, (_, i) => { const k = recipe.setup.findIndex((x) => x.at === i + 1); return (k < 0 ? free.pop() : fixed[k]) * 2; }));
-  lay(table, s.piles.deck, recipe.look?.symbol); view(s, {}); $("again").hidden = true;
+  return start(recipe, Array.from({ length: recipe.cards }, (_, i) => { const k = recipe.setup.findIndex((x) => x.at === i + 1); return (k < 0 ? free.pop() : fixed[k]) * 2; }));
+}
+const playing = (on) => document.body.classList.toggle("playing", on);
+async function show(recipe) {
+  const id = ++act; ask.stop?.(); playing(false); let s = dealt(recipe);
+  lay(table, s.piles.deck, recipe.look?.symbol); view(s, { view: "fan" }); $("again").hidden = true;
   const next = (label = "Next") => ask(id, [[label, true]]);
   let shown = false; // cards are lying face up in columns
 
@@ -913,7 +1033,7 @@ async function show(recipe) {
     if (st.do === "remember") {
       if (st.at === "any") { view(s, { view: "spread", pile: p, faces: 1 }); speak(line, "Remember one card. Don't tap it."); await next("I'll remember it"); }
       else if (secrets(st.at).length) { view(s, { view: "spread", pile: p, faces: 1, numbers: true }); speak(line, `Find the card at your number${st.from === "bottom" ? ", counted from the end" : ""}, and remember it.`); await next("I'll remember it"); }
-      else { const c = s.piles[p][fromTop(st, s, s.piles[p]) - 1]; speak(line, "This one is yours. Remember it."); await wait(300, id); view(s, { hero: c }); await next("I'll remember it"); }
+      else { const c = s.piles[p][fromTop(st, s, s.piles[p]) - 1]; speak(line, line ? "" : "This one is yours. Remember it."); await wait(300, id); view(s, { hero: c }); await next("I'll remember it"); }
       view(s, {}); await wait(500, id); return;
     }
     if (st.do === "cut") {
@@ -970,7 +1090,13 @@ async function show(recipe) {
   }
 
   try {
-    if (recipe.intro) { speak(recipe.intro, `${guest ? "A card trick, played on you. " : ""}${recipe.setup.length ? "" : "The cards are shuffled."}`); await next("I'm ready"); }
+    if (recipe.intro) { const hello = example, to = recipe.name.match(/^A trick for (.+)$/)?.[1], hi = to ? `${to}, ` : "";
+      document.body.classList.toggle("hello", hello);
+      if (guest) speak(recipe.by ? `${hi}${recipe.by} has a card trick for you.` : `${hi || "Hello, "}here is a card trick, just for you.`, to && recipe.intro.startsWith(hi) ? recipe.intro[hi.length].toUpperCase() + recipe.intro.slice(hi.length + 1) : recipe.intro);
+      else if (hello) speak("Their name is in it, and your message is on the back of their card."); else speak(recipe.intro, recipe.setup.length ? "" : "The cards are shuffled.");
+      await next(guest ? "I'm ready" : hello ? "Try it on me" : "Try it first"); document.body.classList.remove("hello");
+      if (hello) { playing(true); speak(recipe.intro, recipe.setup.length ? "" : "The cards are shuffled."); await next("I'm ready"); } }
+    playing(true); view(s, {}); await wait(450, id);
     for (const st of recipe.steps) await step(st);
     if (shown) { view(s, {}); await wait(420, id); }
     const r = recipe.reveal, pile = s.piles[r.pile]; let c;
@@ -980,11 +1106,13 @@ async function show(recipe) {
     view(s, { hero: c }); await wait(700, id);
     if (r.card !== "theirs") { speak(r.say ?? "", `The ${cardName(r.card)}, as promised.`); await ask(id, [["How?!", true]]); }
     else if (!(await ask(id, [["That's my card. How?!", true], ["No", false, true]]))) { speak("Then somebody pointed at the wrong pile, or remembers the wrong card.", proof?.works ? "This trick was played through every way it can go, and the ending was right every time." : "This trick isn't proven to work yet."); await ask(id, [["Try again", true]]); perform(); return; }
+    if (recipe.note) { speak("Then turn it over.", ""); await wait(500, id); write(c, recipe.note, recipe.by); view(s, { hero: c, note: true }); await wait(1300, id); }
     if (guest) {
-      speak("I'm not telling.", "Ask the person who sent you this.");
-      if (!(await ask(id, [["Make my own trick", false], ["Watch it again", true, true]]))) { friend(false); redraw(); speak("Your turn.", "Ask any AI for a trick of your own."); $("again").hidden = false; $("panel").scrollIntoView({ behavior: "smooth" }); } else perform();
+      speak("How? I'm not telling.", `Ask ${recipe.by || "the person who sent you this"}.`);
+      if (!(await ask(id, [["Fool someone back", false], ["Again", true, true]]))) begin(); else perform();
       return;
     }
+    playing(false); if (recipe.note) { speak("That's what they will see.", ""); await ask(id, [["Again", true, true]]); perform(); return; }
     speak("Now you know who to fool next.", "The secret is written down for you.");
     if (await ask(id, [["Show me the secret", true], ["Watch it again", false, true]])) { $("secret").open = true; $("secret").scrollIntoView({ behavior: "smooth" }); $("again").hidden = false; } else perform();
   } catch (e) { if (!(e instanceof Stopped)) { console.error(e); speak("The cards got mixed up. Start again.", ""); $("again").hidden = false; } }
@@ -1003,7 +1131,7 @@ function writeProof(p) {
   $("facts").textContent = inWords(p);
 }
 
-function open(input, { key = null, shared = false } = {}) {
+function open(input, { key = null, shared = false, still = false } = {}) {
   let recipe;
   try { recipe = parseRecipe(input); proof = prove(recipe); } catch (e) {
     if (!(e instanceof RecipeError)) console.error(e);
@@ -1014,11 +1142,27 @@ function open(input, { key = null, shared = false } = {}) {
   current = recipe; failed = null; trouble("This trick doesn't work yet", proof.problems); makeLink(recipe); writeSecret(recipe); writeProof(proof);
   document.title = `${recipe.name}, a trickproof card trick`; $("title").textContent = recipe.name;
   const look = recipe.look ?? {}; document.body.style.setProperty("--table", look.table ?? "#23433d"); document.body.style.setProperty("--back", look.back ?? "#c8553d");
-  $("secret").open = false; guest = shared; $("send").hidden = !proof.works; $("secret").hidden = shared || !proof.works;
+  $("secret").open = false; guest = shared; example = Object.hasOwn(EXAMPLES, key ?? ""); if (!making) $("sendit").hidden = true; $("yours").textContent = mineNow() ? "Edit" : "Fool a friend"; $("send").hidden = !proof.works; $("secret").hidden = shared || !proof.works;
   for (const b of $("shelf").children) b.setAttribute("aria-current", String(b.dataset.key === key));
-  if (proof.works) perform(); else { act++; ask.stop?.(); $("buttons").replaceChildren(); speak("I can't do this one yet.", "The proof found a way it goes wrong."); $("again").hidden = true; const s = start(recipe, Array.from({ length: recipe.cards }, (_, i) => i * 2)); lay(table, s.piles.deck, look.symbol); view(s, {}); }
+  if (still) act++; else if (proof.works) perform(); else { act++; ask.stop?.(); $("buttons").replaceChildren(); speak("I can't do this one yet.", "The proof found a way it goes wrong."); $("again").hidden = true; const s = start(recipe, Array.from({ length: recipe.cards }, (_, i) => i * 2)); lay(table, s.piles.deck, look.symbol); view(s, {}); }
   return true;
 }
+
+// Making a trick for a friend. The table shows what they will get, and Done plays it on you first.
+const mineNow = () => { const n = $("shelf").querySelector("[aria-current=true]")?.dataset.mine?.slice(4); return n === undefined ? null : kept.list()[n]?.made ?? null; };
+const room = trickRoom({ box: $("bench"), show(recipe, tab, hint) {
+  open(recipe, { still: true }); ask.stop?.(); document.body.classList.remove("hello"); $("done").textContent = tab === "look" ? "Done" : "Next"; $("buttons").replaceChildren(); $("again").hidden = true; const s = dealt(current); lay(table, s.piles.deck, current.look.symbol); speak(hint, tab === "note" ? "" : `“${current.intro}”`);
+  if (tab === "note") { const c = s.piles.deck[0]; write(c, current.note, current.by); view(s, { hero: c, note: true }); } else view(s, { view: "fan" });
+} });
+function make(on) { making = on; document.body.classList.toggle("making", on); if (on) $("sendit").hidden = true; }
+function begin() { const old = guest ? null : mineNow(); friend(false); guest = false; make(true); playing(false); if (innerWidth <= 820) scrollTo({ top: 0 }); room.start(old); }
+$("yours").onclick = begin;
+$("done").onclick = () => { if (room.next()) return; const r = room.done(); make(false); history.replaceState(null, "", location.pathname + location.search); open(r.recipe); kept.keep({ name: r.label, text: JSON.stringify(r.recipe), made: r.made }); showMine("mine0"); $("yours").textContent = "Edit"; $("sendit").hidden = false; speak(current.intro, "Try it on yourself first, or send it now."); };
+$("sendit").onclick = () => {
+  if (!online) { $("save").onclick(); return; } if (!link) return;
+  const to = mineNow()?.to?.trim(), b = $("sendit"), done = `Link copied. Now paste it in a message to ${to || "your friend"}.`;
+  send({ title: document.title, url: link, copied: done, say: (m) => { if (m !== done) { toast(m); return; } speak(done); b.textContent = "Copied"; clearTimeout(b.timer); b.timer = setTimeout(() => { b.textContent = "Send it"; }, 3000); } });
+};
 
 const mode = () => document.querySelector("[name=mode]:checked").value;
 const hints = { new: "A trick for my grandpa, who was a train driver", change: "Make it about pirates, and let my friend cut the cards" };
@@ -1069,6 +1213,7 @@ async function fromLink() {
   try { if (!found[1] || found[1].length > 20000) throw new Error("too long"); if (!open(await unpack(found[1]), { shared: true })) return false; friend(proof.works); return true; } catch { brokenLink(); return false; }
 }
 addEventListener("hashchange", fromLink);
+addEventListener("click", () => $("toast").classList.remove("on"), true); // a message never covers what comes next
 
 // Your own come first. They are kept in this browser only.
 function showMine(now = "") {
@@ -1079,13 +1224,13 @@ function showMine(now = "") {
     b.setAttribute("aria-current", String(b.dataset.key === now)); b.onclick = () => { if (false) return; history.replaceState(null, "", location.pathname + location.search); $("answer").value = ""; open(o.text, { key: b.dataset.key }); scrollTo({ top: 0 }); }; $("shelf").insertBefore(b, at);
   });
 }
-$("forget").onclick = () => { kept.clear(); $("wish").value = ""; travel.home(); showMine(); travel.clean(); toast("Forgotten. Nothing of yours is kept here now."); };
+$("forget").onclick = () => { const mid = making; if (mid) { room.leave(); make(false); perform(); } kept.clear(); $("wish").value = ""; travel.home(); showMine(); travel.clean(mid); toast("Forgotten. Nothing of yours is kept here now."); };
 for (const [key, r] of Object.entries(EXAMPLES)) {
   const b = el("button", { onclick: () => { history.replaceState(null, "", location.pathname + location.search); $("answer").value = ""; open(r, { key }); if (innerWidth <= 820) scrollTo({ top: 0, behavior: "smooth" }); } }, el("span", { textContent: r.look.symbol }), r.name);
   b.dataset.key = key; $("shelf").append(b);
 }
 // On a phone the first screen starts with a way to make your own.
-{ const b = document.createElement("button"); b.id = "begin"; b.setAttribute("aria-label", "Make your own"); b.append(Object.assign(document.createElement("span"), { textContent: "+" }), "Make your own"); b.onclick = () => { $("wish").scrollIntoView({ block: "center" }); $("wish").focus({ preventScroll: true }); }; $("shelf").prepend(b); }
+{ const b = document.createElement("button"); b.id = "begin"; b.setAttribute("aria-label", "Make your own"); b.append(Object.assign(document.createElement("span"), { textContent: "+" }), "Make your own"); b.onclick = begin; $("shelf").prepend(b); }
 showMine();
 const given = $("trick-recipe"); // set when somebody saved this page with a trick inside
 if (!(await fromLink())) {

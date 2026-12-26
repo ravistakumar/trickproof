@@ -3,13 +3,14 @@ import { apply, amount, secrets, fromTop, laid, terms, plural } from "../core/ta
 import { prove, start, inWords } from "../core/prove.js";
 import { script } from "../core/script.js";
 import { chatPrompt, changePrompt, fixPrompt } from "../core/prompt.js";
-import { lay, place, element, LABEL, DECK } from "./table-view.js";
+import { trickRoom } from "./maker.js";
+import { lay, place, element, write, LABEL, DECK } from "./table-view.js";
 import { copyNow, send, shelfOf, chatTrip } from "./trip.js";
 import { EXAMPLES } from "./examples.js";
 
 const source = document.documentElement.outerHTML; // the page as it arrived, for "Save as a page"
 const $ = (id) => document.getElementById(id), table = $("table"), online = location.protocol.startsWith("http");
-let guest = false, current = null, problems = [], failed = null, proof = null, act = 0, redraw = () => {};
+let guest = false, current = null, problems = [], failed = null, proof = null, act = 0, redraw = () => {}, making = false, example = false;
 
 function toast(message) { $("toast").textContent = message; $("toast").classList.add("on"); clearTimeout(toast.timer); toast.timer = setTimeout(() => $("toast").classList.remove("on"), 3200); }
 const copy = async (value, done) => toast((await copyNow(value)) ? done : "Your browser didn't allow copying."), kept = shelfOf("trickproof");
@@ -46,12 +47,15 @@ function ask(id, buttons, { onCard, onPile } = {}) {
 }
 const pileWith = (s, card) => Object.keys(s.piles).find((k) => s.piles[k].some((c) => element(c) === card));
 
-async function show(recipe) {
-  const id = ++act; ask.stop?.();
+function dealt(recipe) {
   const pool = DECK.map((_, i) => i), fixed = recipe.setup.map((x) => DECK.indexOf(x.card)), free = pool.filter((i) => !fixed.includes(i));
   for (let i = free.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [free[i], free[j]] = [free[j], free[i]]; }
-  let s = start(recipe, Array.from({ length: recipe.cards }, (_, i) => { const k = recipe.setup.findIndex((x) => x.at === i + 1); return (k < 0 ? free.pop() : fixed[k]) * 2; }));
-  lay(table, s.piles.deck, recipe.look?.symbol); view(s, {}); $("again").hidden = true;
+  return start(recipe, Array.from({ length: recipe.cards }, (_, i) => { const k = recipe.setup.findIndex((x) => x.at === i + 1); return (k < 0 ? free.pop() : fixed[k]) * 2; }));
+}
+const playing = (on) => document.body.classList.toggle("playing", on);
+async function show(recipe) {
+  const id = ++act; ask.stop?.(); playing(false); let s = dealt(recipe);
+  lay(table, s.piles.deck, recipe.look?.symbol); view(s, { view: "fan" }); $("again").hidden = true;
   const next = (label = "Next") => ask(id, [[label, true]]);
   let shown = false; // cards are lying face up in columns
 
@@ -68,7 +72,7 @@ async function show(recipe) {
     if (st.do === "remember") {
       if (st.at === "any") { view(s, { view: "spread", pile: p, faces: 1 }); speak(line, "Remember one card. Don't tap it."); await next("I'll remember it"); }
       else if (secrets(st.at).length) { view(s, { view: "spread", pile: p, faces: 1, numbers: true }); speak(line, `Find the card at your number${st.from === "bottom" ? ", counted from the end" : ""}, and remember it.`); await next("I'll remember it"); }
-      else { const c = s.piles[p][fromTop(st, s, s.piles[p]) - 1]; speak(line, "This one is yours. Remember it."); await wait(300, id); view(s, { hero: c }); await next("I'll remember it"); }
+      else { const c = s.piles[p][fromTop(st, s, s.piles[p]) - 1]; speak(line, line ? "" : "This one is yours. Remember it."); await wait(300, id); view(s, { hero: c }); await next("I'll remember it"); }
       view(s, {}); await wait(500, id); return;
     }
     if (st.do === "cut") {
@@ -125,7 +129,13 @@ async function show(recipe) {
   }
 
   try {
-    if (recipe.intro) { speak(recipe.intro, `${guest ? "A card trick, played on you. " : ""}${recipe.setup.length ? "" : "The cards are shuffled."}`); await next("I'm ready"); }
+    if (recipe.intro) { const hello = example, to = recipe.name.match(/^A trick for (.+)$/)?.[1], hi = to ? `${to}, ` : "";
+      document.body.classList.toggle("hello", hello);
+      if (guest) speak(recipe.by ? `${hi}${recipe.by} has a card trick for you.` : `${hi || "Hello, "}here is a card trick, just for you.`, to && recipe.intro.startsWith(hi) ? recipe.intro[hi.length].toUpperCase() + recipe.intro.slice(hi.length + 1) : recipe.intro);
+      else if (hello) speak("Their name is in it, and your message is on the back of their card."); else speak(recipe.intro, recipe.setup.length ? "" : "The cards are shuffled.");
+      await next(guest ? "I'm ready" : hello ? "Try it on me" : "Try it first"); document.body.classList.remove("hello");
+      if (hello) { playing(true); speak(recipe.intro, recipe.setup.length ? "" : "The cards are shuffled."); await next("I'm ready"); } }
+    playing(true); view(s, {}); await wait(450, id);
     for (const st of recipe.steps) await step(st);
     if (shown) { view(s, {}); await wait(420, id); }
     const r = recipe.reveal, pile = s.piles[r.pile]; let c;
@@ -135,11 +145,13 @@ async function show(recipe) {
     view(s, { hero: c }); await wait(700, id);
     if (r.card !== "theirs") { speak(r.say ?? "", `The ${cardName(r.card)}, as promised.`); await ask(id, [["How?!", true]]); }
     else if (!(await ask(id, [["That's my card. How?!", true], ["No", false, true]]))) { speak("Then somebody pointed at the wrong pile, or remembers the wrong card.", proof?.works ? "This trick was played through every way it can go, and the ending was right every time." : "This trick isn't proven to work yet."); await ask(id, [["Try again", true]]); perform(); return; }
+    if (recipe.note) { speak("Then turn it over.", ""); await wait(500, id); write(c, recipe.note, recipe.by); view(s, { hero: c, note: true }); await wait(1300, id); }
     if (guest) {
-      speak("I'm not telling.", "Ask the person who sent you this.");
-      if (!(await ask(id, [["Make my own trick", false], ["Watch it again", true, true]]))) { friend(false); redraw(); speak("Your turn.", "Ask any AI for a trick of your own."); $("again").hidden = false; $("panel").scrollIntoView({ behavior: "smooth" }); } else perform();
+      speak("How? I'm not telling.", `Ask ${recipe.by || "the person who sent you this"}.`);
+      if (!(await ask(id, [["Fool someone back", false], ["Again", true, true]]))) begin(); else perform();
       return;
     }
+    playing(false); if (recipe.note) { speak("That's what they will see.", ""); await ask(id, [["Again", true, true]]); perform(); return; }
     speak("Now you know who to fool next.", "The secret is written down for you.");
     if (await ask(id, [["Show me the secret", true], ["Watch it again", false, true]])) { $("secret").open = true; $("secret").scrollIntoView({ behavior: "smooth" }); $("again").hidden = false; } else perform();
   } catch (e) { if (!(e instanceof Stopped)) { console.error(e); speak("The cards got mixed up. Start again.", ""); $("again").hidden = false; } }
@@ -158,7 +170,7 @@ function writeProof(p) {
   $("facts").textContent = inWords(p);
 }
 
-function open(input, { key = null, shared = false } = {}) {
+function open(input, { key = null, shared = false, still = false } = {}) {
   let recipe;
   try { recipe = parseRecipe(input); proof = prove(recipe); } catch (e) {
     if (!(e instanceof RecipeError)) console.error(e);
@@ -169,11 +181,27 @@ function open(input, { key = null, shared = false } = {}) {
   current = recipe; failed = null; trouble("This trick doesn't work yet", proof.problems); makeLink(recipe); writeSecret(recipe); writeProof(proof);
   document.title = `${recipe.name}, a trickproof card trick`; $("title").textContent = recipe.name;
   const look = recipe.look ?? {}; document.body.style.setProperty("--table", look.table ?? "#23433d"); document.body.style.setProperty("--back", look.back ?? "#c8553d");
-  $("secret").open = false; guest = shared; $("send").hidden = !proof.works; $("secret").hidden = shared || !proof.works;
+  $("secret").open = false; guest = shared; example = Object.hasOwn(EXAMPLES, key ?? ""); if (!making) $("sendit").hidden = true; $("yours").textContent = mineNow() ? "Edit" : "Fool a friend"; $("send").hidden = !proof.works; $("secret").hidden = shared || !proof.works;
   for (const b of $("shelf").children) b.setAttribute("aria-current", String(b.dataset.key === key));
-  if (proof.works) perform(); else { act++; ask.stop?.(); $("buttons").replaceChildren(); speak("I can't do this one yet.", "The proof found a way it goes wrong."); $("again").hidden = true; const s = start(recipe, Array.from({ length: recipe.cards }, (_, i) => i * 2)); lay(table, s.piles.deck, look.symbol); view(s, {}); }
+  if (still) act++; else if (proof.works) perform(); else { act++; ask.stop?.(); $("buttons").replaceChildren(); speak("I can't do this one yet.", "The proof found a way it goes wrong."); $("again").hidden = true; const s = start(recipe, Array.from({ length: recipe.cards }, (_, i) => i * 2)); lay(table, s.piles.deck, look.symbol); view(s, {}); }
   return true;
 }
+
+// Making a trick for a friend. The table shows what they will get, and Done plays it on you first.
+const mineNow = () => { const n = $("shelf").querySelector("[aria-current=true]")?.dataset.mine?.slice(4); return n === undefined ? null : kept.list()[n]?.made ?? null; };
+const room = trickRoom({ box: $("bench"), show(recipe, tab, hint) {
+  open(recipe, { still: true }); ask.stop?.(); document.body.classList.remove("hello"); $("done").textContent = tab === "look" ? "Done" : "Next"; $("buttons").replaceChildren(); $("again").hidden = true; const s = dealt(current); lay(table, s.piles.deck, current.look.symbol); speak(hint, tab === "note" ? "" : `“${current.intro}”`);
+  if (tab === "note") { const c = s.piles.deck[0]; write(c, current.note, current.by); view(s, { hero: c, note: true }); } else view(s, { view: "fan" });
+} });
+function make(on) { making = on; document.body.classList.toggle("making", on); if (on) $("sendit").hidden = true; }
+function begin() { const old = guest ? null : mineNow(); friend(false); guest = false; make(true); playing(false); if (innerWidth <= 820) scrollTo({ top: 0 }); room.start(old); }
+$("yours").onclick = begin;
+$("done").onclick = () => { if (room.next()) return; const r = room.done(); make(false); history.replaceState(null, "", location.pathname + location.search); open(r.recipe); kept.keep({ name: r.label, text: JSON.stringify(r.recipe), made: r.made }); showMine("mine0"); $("yours").textContent = "Edit"; $("sendit").hidden = false; speak(current.intro, "Try it on yourself first, or send it now."); };
+$("sendit").onclick = () => {
+  if (!online) { $("save").onclick(); return; } if (!link) return;
+  const to = mineNow()?.to?.trim(), b = $("sendit"), done = `Link copied. Now paste it in a message to ${to || "your friend"}.`;
+  send({ title: document.title, url: link, copied: done, say: (m) => { if (m !== done) { toast(m); return; } speak(done); b.textContent = "Copied"; clearTimeout(b.timer); b.timer = setTimeout(() => { b.textContent = "Send it"; }, 3000); } });
+};
 
 const mode = () => document.querySelector("[name=mode]:checked").value;
 const hints = { new: "A trick for my grandpa, who was a train driver", change: "Make it about pirates, and let my friend cut the cards" };
@@ -224,6 +252,7 @@ async function fromLink() {
   try { if (!found[1] || found[1].length > 20000) throw new Error("too long"); if (!open(await unpack(found[1]), { shared: true })) return false; friend(proof.works); return true; } catch { brokenLink(); return false; }
 }
 addEventListener("hashchange", fromLink);
+addEventListener("click", () => $("toast").classList.remove("on"), true); // a message never covers what comes next
 
 // Your own come first. They are kept in this browser only.
 function showMine(now = "") {
@@ -234,13 +263,13 @@ function showMine(now = "") {
     b.setAttribute("aria-current", String(b.dataset.key === now)); b.onclick = () => { if (false) return; history.replaceState(null, "", location.pathname + location.search); $("answer").value = ""; open(o.text, { key: b.dataset.key }); scrollTo({ top: 0 }); }; $("shelf").insertBefore(b, at);
   });
 }
-$("forget").onclick = () => { kept.clear(); $("wish").value = ""; travel.home(); showMine(); travel.clean(); toast("Forgotten. Nothing of yours is kept here now."); };
+$("forget").onclick = () => { const mid = making; if (mid) { room.leave(); make(false); perform(); } kept.clear(); $("wish").value = ""; travel.home(); showMine(); travel.clean(mid); toast("Forgotten. Nothing of yours is kept here now."); };
 for (const [key, r] of Object.entries(EXAMPLES)) {
   const b = el("button", { onclick: () => { history.replaceState(null, "", location.pathname + location.search); $("answer").value = ""; open(r, { key }); if (innerWidth <= 820) scrollTo({ top: 0, behavior: "smooth" }); } }, el("span", { textContent: r.look.symbol }), r.name);
   b.dataset.key = key; $("shelf").append(b);
 }
 // On a phone the first screen starts with a way to make your own.
-{ const b = document.createElement("button"); b.id = "begin"; b.setAttribute("aria-label", "Make your own"); b.append(Object.assign(document.createElement("span"), { textContent: "+" }), "Make your own"); b.onclick = () => { $("wish").scrollIntoView({ block: "center" }); $("wish").focus({ preventScroll: true }); }; $("shelf").prepend(b); }
+{ const b = document.createElement("button"); b.id = "begin"; b.setAttribute("aria-label", "Make your own"); b.append(Object.assign(document.createElement("span"), { textContent: "+" }), "Make your own"); b.onclick = begin; $("shelf").prepend(b); }
 showMine();
 const given = $("trick-recipe"); // set when somebody saved this page with a trick inside
 if (!(await fromLink())) {

@@ -7,7 +7,7 @@ export const ACTIONS = ["remember", "number", "cut", "deal", "count", "lift", "m
 const COLOR = (v) => typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v), NAME = /^[a-z]\w{0,19}$/i, MAX = 40;
 const ALIAS = { choose: "remember", pick: "remember", think: "number", downunder: "down_under", gather: "stack", collect: "stack", flip: "turn", take: "lift", point_at: "point" };
 
-const FIELDS = ["name", "cards", "look", "intro", "steps", "reveal", "setup"]; // the names on the outside of a recipe
+const FIELDS = ["name", "cards", "look", "intro", "steps", "reveal", "setup", "note", "by"]; // the names on the outside of a recipe
 function readJson(input) {
   if (input && typeof input === "object") return input;
   const text = String(input ?? "");
@@ -98,6 +98,8 @@ export function parseRecipe(input) {
   if (problems.length) throw new RecipeError(problems);
   const recipe = { name: text(raw.name, 60) || "A trick with no name", cards, setup, steps, reveal }, intro = text(raw.intro, 240), look = {};
   if (intro) recipe.intro = intro;
+  // Words on the back of the friend's card, and who wrote them.
+  for (const [k, most] of [["note", 90], ["by", 20]]) { const v = text(raw[k], most); if (v) recipe[k] = v; }
   for (const k of ["table", "back"]) if (raw.look?.[k] !== undefined) { if (COLOR(raw.look[k])) look[k] = raw.look[k]; else throw new RecipeError([`"${k}" in "look" should look like "#24463f".`]); }
   const symbol = emoji(raw.look?.symbol); if (symbol) look.symbol = symbol;
   if (Object.keys(look).length) recipe.look = look;
