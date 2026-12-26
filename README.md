@@ -4,20 +4,18 @@
 
 **[Open trickproof](https://ravistakumar.github.io/trickproof/)** on your phone or computer. Nothing to install, no account.
 
-[![Someone types an idea into trickproof, copies it for their AI, and the AI writes a small recipe. They paste the recipe back, and the page performs a card trick with four cards and a stubborn goat.](docs/film.gif)](docs/film.mp4)
+[![A card turns over, and its back says I ate your last cookie, Dad. Someone presses Fool a friend, says it is for Maya from Dad, picks a trick, writes that message and picks a fox for the cards. They press Send it, and a friend opens the link, cuts the cards and remembers the one on top. The page spells their name with the cards, finds their card and turns it over to show the message. Then someone asks an AI for a trick with a stubborn goat, copies its answer and pastes it back, and the page checks every way it can go. They copy a link to send that one too.](docs/film.gif)](docs/film.mp4)
 
-<sub>38 seconds, no sound. [Sharper video](docs/film.mp4). The page is real. The chat is a mock-up, and its answer is [one of the examples](examples/stubborn.json).</sub>
-
-Chatbots love to invent card tricks, and they can't tell whether a trick works. trickproof can: it plays the trick through every card your friend could pick, every place they could cut and every number they could think of. If the ending is wrong even once, it says when, and where the card really ended up. Paste that back to your AI and it can fix the trick.
-
-What you get:
-
-- **A page that performs the trick by itself.** Send it to someone. It fools them without ever asking which card is theirs.
-- **The secret script** for doing it at a real table, with what to do and what to say. No sleight of hand.
+<sub>63 seconds, no sound. [Sharper video](docs/film.mp4). The page is real. The chats are mock-ups, and the AI's answer is [one of the examples](examples/stubborn.json).</sub>
 
 ## Fool a friend
 
-Press **Fool a friend** and type their name. Pick a trick: their name finds the card, their secret number does, you read their mind, or one card is as stubborn as they are. Write a message, dress up the cards, and press **Send it**. The page shuffles, your friend picks a card, and the page finds it without ever asking which one it was. Then the card turns over, and your message is on the back. No AI needed. Every one of these tricks is played through every way it can go before it is sent.
+1. [Open trickproof](https://ravistakumar.github.io/trickproof/) and press **Fool a friend**. Type their name and yours.
+2. Pick a trick: their name finds the card, their secret number does, you read their mind, or one card is as stubborn as they are.
+3. Write a message, dress up the cards and press **Done**.
+4. Press **Send it**. On a phone, pick who gets it. On a computer the link is copied, so paste it into a message.
+
+Your friend picks a card, and the page finds it without ever asking which one it was. Then the card turns over, and your message is on the back. No AI needed. Every one of these tricks is played through every way it can go before it is sent.
 
 You can do the same trick with real cards: open **The secret, for real cards**.
 
@@ -26,13 +24,20 @@ You can do the same trick with real cards: open **The secret, for real cards**.
 1. [Open trickproof](https://ravistakumar.github.io/trickproof/).
 2. Say what kind of trick you want and tap **ChatGPT**, **Claude** or **Gemini**. Your request is copied and the chat opens: paste it there and send it. Any other chatbot works too. The answer looks like code. That is right: copy all of it.
 3. Come back and press **Paste the answer**. If the trick is proven, it starts, and you are the first one to be fooled.
-4. Now fool a friend. Press **Save as a page** to send it, or open **The secret, for real cards** and do it yourself.
+4. Now fool a friend. Press **Copy a link** (**Share** on a phone) and send it, or open **The secret, for real cards** and do it yourself.
 
 The whole app is one file, so you can also keep it: open [`trickproof.html`](trickproof.html) here on GitHub, press the download button, and open the saved file on your computer. It works offline. trickproof itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
 
 ![The page asks you to remember a card, deals three piles, and turns over the right one](docs/demo.gif)
 
 ## How it works
+
+Chatbots love to invent card tricks, and they can't tell whether a trick works. trickproof can: it plays the trick through every card your friend could pick, every place they could cut and every number they could think of. If the ending is wrong even once, it says when, and where the card really ended up. Paste that back to your AI and it can fix the trick.
+
+What you get:
+
+- **A page that performs the trick by itself.** Send it to someone. It fools them without ever asking which card is theirs.
+- **The secret script** for doing it at a real table, with what to do and what to say. No sleight of hand.
 
 ```mermaid
 flowchart TD
