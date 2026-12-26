@@ -91,7 +91,7 @@ export function fixPrompt(problems, recipe) {
   return `The card trick you wrote doesn't work yet. trickproof played it through and found this. ${DATA}
 ${problems.map((p) => `- ${p}`).join("\n")}
 
-Fix it and keep the story.${recipe ? `\n\nTHE RECIPE ${DATA}\n${typeof recipe === "string" ? recipe.slice(0, 20000) : JSON.stringify(recipe, null, 1)}` : ""}
+Fix it and keep the story.${recipe ? `\n\nTHE RECIPE ${DATA}\n${typeof recipe === "string" ? recipe.replace(/`{3,}[ \t]*\w*\n?/g, "").slice(-20000) : JSON.stringify(recipe, null, 1)}` : ""}
 
 THE FORMAT
 ${GUIDE}

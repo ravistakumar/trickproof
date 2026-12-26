@@ -163,7 +163,7 @@ function open(input, { key = null, shared = false } = {}) {
   try { recipe = parseRecipe(input); proof = prove(recipe); } catch (e) {
     if (!(e instanceof RecipeError)) console.error(e);
     failed = shared ? null : input;
-    trouble(typeof input === "string" && !input.includes("{") ? "That isn't a trick yet" : "Your AI slipped up. Send it this:", e instanceof RecipeError ? e.problems : ["trickproof couldn't play this trick. Ask your AI for a simpler one."], { fixable: !shared });
+    trouble(typeof input === "string" && !/\{\s*["\u201c\u201d]/.test(input) ? "That isn't a trick yet" : "Your AI slipped up. Send it this:", e instanceof RecipeError ? e.problems : ["trickproof couldn't play this trick. Ask your AI for a simpler one."], { fixable: !shared });
     return false;
   }
   current = recipe; failed = null; trouble("This trick doesn't work yet", proof.problems); makeLink(recipe); writeSecret(recipe); writeProof(proof);
